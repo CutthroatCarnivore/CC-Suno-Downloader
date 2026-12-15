@@ -1,0 +1,58 @@
+# CC Suno Downloader & Best Version Picker
+
+A local, experimental toolkit for comparing alternate takes of your own Suno music, by CutthroatCarnivore. Paste a supported Suno collection URL, organize your authorized WAV/LRC/artwork exports, and compare recordings with actual audio measurements and chorus-by-chorus listening.
+
+**Public beta (macOS + Brave).** Not affiliated with Suno or Suno Toolkit. This is source code, not a hosted service, a universal downloader, or an automatic substitute for musical judgment.
+
+## Features
+
+- Inspect public song, album, playlist and share URLs; organize exported WAV, timed LRC and original artwork by song ID.
+- Optional integration with your separately installed Suno Toolkit v0.40.0 in Brave; uses the existing library and lyrics controls, not private authentication tokens. Only export content you own or have permission to download, using authorized functionality and respecting plan limits and terms.
+- Technical Best Version Picker: estimated BPM, pulse consistency, low-band continuity, LUFS, true peak, and written-versus-timed lyric alignment.
+- Chorus matching from section-labelled written lyrics and LRC; mix recurrence, chorus lift, beat correlation and a danceability heuristic.
+- Optional Meta Audiobox Aesthetics chorus enjoyment/production estimates and full-track perceptual analysis.
+- Optional HTDemucs first-chorus vocal separation and Whisper.cpp transcript diagnostics.
+- Optional Agentic Loop MuQ style matching (bring your own compatible, authorized runtime and weights).
+- Weighted Album Review with chorus playback, optional vocal-stem playback, evidence, manually entered listening scores, and a separate provisional automatic shortlist.
+- Local JSON and Markdown reports. No automatic publication or playlist edits in this public release.
+
+## Install
+
+Requirements: macOS, Python 3.11+ (3.11 recommended), FFmpeg on PATH; Brave and separately installed Suno Toolkit for optional browser export. Install the prerequisites with your preferred package manager (e.g. Homebrew: `brew install python@3.11 ffmpeg`). Download this repository and run:
+
+```sh
+git clone https://github.com/CutthroatCarnivore/CC-Suno-Downloader.git
+cd CC-Suno-Downloader
+export CC_SUNO_DATA="$HOME/Music/CC Suno Downloads"
+mkdir -p "$CC_SUNO_DATA"
+python3 server.py --open
+```
+
+Open http://127.0.0.1:8768/ on the Mac. Keep the terminal running. The server binds to loopback only, with request-token checks; do not expose it to the internet. To use automated Toolkit export, set Brave's download location inside CC_SUNO_DATA, keep Brave signed in, enable the browser's Apple Events JavaScript setting only if you trust your local automation, and sync the matching playlist in Toolkit. macOS may request Automation permission. Public URL metadata and third-party UI selectors can change. If export fails, export via an authorized method instead and place files in the collection directory.
+
+Manual workflow: Inspect URL, then use the reported title and Suno ID to name each bundle `Title [first8-of-ID].wav`, `.lrc`, and `.jpg` or `.png`. Verify bundle, then run Best Version Picker. For chorus matching, provide `written_lyric_references.json` in the collection folder as a mapping of full song IDs to original lyrics, including [Chorus] labels. Toolkit may populate these references when the matching library is visible. Use exact matching recordings and timestamps. Explicit version suffixes such as (Version 1) group alternates.
+
+Environment variables (set before launch):
+- CC_SUNO_DATA: output directory (default ~/Music/CC Suno Downloads).
+- CC_BRAVE_PREFERENCES: optional Brave profile Preferences path.
+- CC_TOOLKIT_ARTIST_SUFFIX: optional exact artist suffix present in Toolkit ZIP entry names.
+- CC_DEMUCS_PYTHON: optional Python executable for vocal separation.
+- CC_AUDIO_MODELS: optional model directory with torch-home and whisper subdirectories.
+
+## Optional audio models
+
+**Chorus enjoyment and deep analysis:** run `./Setup\ Deep\ Analysis.command` to create the Python environment and download the Audiobox checkpoint from its original publisher. The model is approximately 396 MiB. Install only if you accept its terms. Use Chorus & Danceability Analysis, then AI Chorus Enjoyment. Model outputs are predicted enjoyment and production quality, not listener-test memorability.
+
+**Vocal diagnostics:** install Demucs in a separate Python environment (e.g. `python3.11 -m venv DeepAnalysis/vocals-venv`; `DeepAnalysis/vocals-venv/bin/pip install demucs numpy`). Install whisper.cpp (e.g. `brew install whisper-cpp`) and obtain the official ggml-small.en.bin checkpoint from the whisper.cpp project's model distribution. Place it in `DeepAnalysis/models/whisper/`, or configure CC_AUDIO_MODELS. Demucs may obtain its own checkpoint on first use. CPU fallback is used for vocal separation; this can be slow. Only the first aligned chorus is currently separated. ASR text match and pitch periodicity do not establish vocal quality, emotional delivery, or singer identity.
+
+**MuQ:** see [MuQ/README.md](MuQ/README.md). A compatible separately obtained Toolkit ranker and runtime are required. No model weights or extension source are included. The tested weights were marked noncommercial; confirm your rights before use. Optional MuseCritic adapters require an independently installed compatible GPU environment; not validated here.
+
+## Scoring
+
+Final weighted listening rubric: catchiness 25%, chorus/vocal delivery 25%, danceability 25%, production 10%, arrangement 10%, lyric accuracy 5%. The automated danceability and technical production measures cover 35% of this rubric. Other scores are entered through listening review, not invented. A separate auto-screen combines hook-related proxies (predicted enjoyment and recurrence), danceability, and production, normalized over 60 points; it is not a final quality score. Review both candidates before changing a release.
+
+## Tested and limitations
+
+The originating local workflow analyzed 34 versions and 102 aligned chorus sections; all 34 chorus enjoyment scans completed, and vocal separation/transcription succeeded on sampled takes. The public copy removes personal paths and third-party assets. Fresh-install compatibility across other systems, arbitrary Suno collection layouts, and the full vocal batch are not established. Windows/Linux browser automation is not supported in this beta. Report issues with redacted logs and never upload credentials or music you do not own.
+
+Code license: MIT (original project code only). Third-party components and model weights retain their respective licenses. Audiobox: https://github.com/facebookresearch/audiobox-aesthetics ; Demucs: https://github.com/facebookresearch/demucs ; Whisper.cpp: https://github.com/ggml-org/whisper.cpp ; MuQ: https://github.com/tencent-ailab/MuQ .
