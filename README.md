@@ -95,3 +95,7 @@ Use [the portable chart queue](docs/charting-workflow.md) to prepare verified Su
 ### Verified stage caches and candidate review
 
 Reusable adapter modules: [stage cache and quality policy](docs/stage-cache-quality.md). Test with `python3 tests/test_stage_cache_quality.py`.
+
+## Repair planning and workflow skills
+
+Use candidate_planner.py for bounded difficulty repair planning, measured candidate selection and full-chart comparison. New reusable skills: [quality optimizer](skills/cc-chart-quality-optimizer/SKILL.md), [cache qualification](skills/cc-stage-cache-qualification/SKILL.md), and [workflow maintenance](skills/cc-workflow-maintenance/SKILL.md). Test offline with python3 tests/test_candidate_planner.py.

@@ -1,0 +1,15 @@
+---
+name: cc-chart-quality-optimizer
+description: Plan bounded per-difficulty chart improvements, choose independently measured candidates, and verify complete staged charts before release.
+---
+
+# Chart quality optimizer
+
+Use the configured chart adapter, independent QC tool and actual gameplay audio. Read the current asset acquisition and chart staging instructions first. The public repository supplies candidate_planner.py, quality_policy.py and onset_optimizer.py; it does not bundle a proprietary chart engine.
+
+1. Freeze the exact recording ID, source hashes, current emitted SSC, written meter, and independent baseline measurements. Never overwrite a live or baseline chart.
+2. Call candidate_planner.plan(report, budget, attempted) to rank weak rhythm and arrow categories. Exclude unresolved sync/grid/flags from automatic repair. Use a bounded number of attempts and one local heavy worker; defer during gameplay or streaming.
+3. Preserve musical timing and approved continuous stamina rules. For actual-onset problems, test constrained onset shifts or native rhythm replanning, with honest meter and adjacent-tier constraints. For freshness or variety, regenerate native arrow patterns on the original rhythm.
+4. Retain candidates only when quality_policy.choose and native footing pass, no new flags or protected category regressions appear, and baseline is unchanged. Do not lower the score threshold or manipulate gold calibration.
+5. Select the best measured candidate per difficulty using candidate_planner.select. If combining tiers, preserve the exact audio, timing headers, other tiers and artwork; independently remeasure the whole emitted SSC and call compare_full. Do not assume separately passing candidates are safe together.
+6. Save receipts with source and SSC fingerprints, metrics, checks, elapsed time, and blocked reasons. A staged candidate is not an installed release. Require game/pad playtest and the user's release procedure before replacing any live pack.

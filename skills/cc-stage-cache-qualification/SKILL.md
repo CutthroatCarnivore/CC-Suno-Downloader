@@ -1,0 +1,14 @@
+---
+name: cc-stage-cache-qualification
+description: Build complete cache identities, test cold and warm restoration, and prove artifact integrity for local or cloud charting workers.
+---
+
+# Stage cache qualification
+
+Use stage_cache.py with exact recording UUID, source content SHA-256, tool/model/runtime versions, recipe, effective configurations and context dependencies. Store coherent bundles, especially conformed audio with every accepted timing map. Native chart candidates also depend on effective presets, reference patterns, other staged charts and pack phrase pools.
+
+1. Validate actual outputs before publishing an immutable cache entry under the recording lock. Reject partial output or changed input fingerprints.
+2. Cold-test an isolated job; record wall time, per-stage timings and actual emitted chart quality. A cache miss must not reuse unproven intermediates.
+3. Warm-test the same inputs in a separate empty workspace. Verify each artifact SHA-256, and confirm the runner skipped computation. Change one relevant dependency and confirm a miss; corrupt a fixture and confirm rejection.
+4. Record which cache stage is verified and which remains experimental. A cache hit never substitutes for independent emitted SSC checks, exact LRC timing or playtest.
+5. Cloud portability is a separate qualification: use pinned compatible runtimes, explicit authorized input scope and private transfer. Never ship credentials or the entire personal catalog. Verify outputs on the local installation before release.
