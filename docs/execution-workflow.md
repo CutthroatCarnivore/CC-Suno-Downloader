@@ -21,3 +21,9 @@ python3 release_bundle.py private-release.json --root /path/to/private-assets --
 ```
 
 Do not commit private databases, requests, results, receipts, audio, personal artwork or voice profiles. The public CI tests use fixtures only.
+
+## Native planning checkpoints and audio runtime probe
+
+plan_checkpoint.py persists immutable results for completed expensive stages. Key each checkpoint by exact source, effective engine/config/runtime hashes, planning parameters and earlier dependent plans. Verify content hashes before restoring; never count a checkpoint as independent chart QC. A new queue revision can use it to avoid redoing completed difficulty planning on interruption.
+
+audio_worker_probe.py compares decoded PCM from an integer-only synthetic fixture across supported FFmpeg runtimes. The CI audio job publishes only a synthetic proof. Verify the returned JSON locally with python3 audio_worker_probe.py --verify result.json. This does not qualify beat inference, resampling, native GrooveAuthor or real catalog audio.

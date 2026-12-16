@@ -12,3 +12,5 @@ Use stage_cache.py with exact recording UUID, source content SHA-256, tool/model
 3. Warm-test the same inputs in a separate empty workspace. Verify each artifact SHA-256, and confirm the runner skipped computation. Change one relevant dependency and confirm a miss; corrupt a fixture and confirm rejection.
 4. Record which cache stage is verified and which remains experimental. A cache hit never substitutes for independent emitted SSC checks, exact LRC timing or playtest.
 5. Cloud portability is a separate qualification: use pinned compatible runtimes, explicit authorized input scope and private transfer. Never ship credentials or the entire personal catalog. Verify outputs on the local installation before release.
+
+Use immutable plan_checkpoint.py receipts for completed rhythm tiers with exact native input and prior-plan identity. Restore only verified content; independently validate all five emitted charts. Use audio_worker_probe.py for synthetic cross-runtime PCM qualification; never equate this with native cloud charting.

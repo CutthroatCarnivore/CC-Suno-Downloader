@@ -13,3 +13,5 @@ Use the configured chart adapter, independent QC tool and actual gameplay audio.
 4. Retain candidates only when quality_policy.choose and native footing pass, no new flags or protected category regressions appear, and baseline is unchanged. Do not lower the score threshold or manipulate gold calibration.
 5. Select the best measured candidate per difficulty using candidate_planner.select. If combining tiers, preserve the exact audio, timing headers, other tiers and artwork; independently remeasure the whole emitted SSC and call compare_full. Do not assume separately passing candidates are safe together.
 6. Save receipts with source and SSC fingerprints, metrics, checks, elapsed time, and blocked reasons. A staged candidate is not an installed release. Require game/pad playtest and the user's release procedure before replacing any live pack.
+
+Use immutable plan_checkpoint.py receipts for completed rhythm tiers with exact native input and prior-plan identity. Restore only verified content; independently validate all five emitted charts. Use audio_worker_probe.py for synthetic cross-runtime PCM qualification; never equate this with native cloud charting.

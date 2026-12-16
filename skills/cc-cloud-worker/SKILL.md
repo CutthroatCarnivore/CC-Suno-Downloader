@@ -8,3 +8,5 @@ Use cc-stage-cache-qualification and cc_release_evidence cloud-evidence. Transfe
 
 ## Guarded execution (2026-12-15)
 Use worker_bundle.py prepare/run/verify with pinned code hashes. Public CI synthetic worker proof must contain no private input. Native chart/model execution and actual private transfer require separate qualification.
+
+Use immutable plan_checkpoint.py receipts for completed rhythm tiers with exact native input and prior-plan identity. Restore only verified content; independently validate all five emitted charts. Use audio_worker_probe.py for synthetic cross-runtime PCM qualification; never equate this with native cloud charting.
