@@ -14,3 +14,5 @@ Use stage_cache.py with exact recording UUID, source content SHA-256, tool/model
 5. Cloud portability is a separate qualification: use pinned compatible runtimes, explicit authorized input scope and private transfer. Never ship credentials or the entire personal catalog. Verify outputs on the local installation before release.
 
 Use immutable plan_checkpoint.py receipts for completed rhythm tiers with exact native input and prior-plan identity. Restore only verified content; independently validate all five emitted charts. Use audio_worker_probe.py for synthetic cross-runtime PCM qualification; never equate this with native cloud charting.
+
+Use chart-runtime.yml and beat_worker_probe.py to qualify synthetic Beat This inference and upstream GrooveAuthor runtime on Linux. Verify downloaded proof locally. Matching detected beats/downbeats are parity, not ground-truth accuracy; pad/graph loading and simfile parsing are not native pattern generation. Do not transfer owner audio, presets or private engine source to public CI.

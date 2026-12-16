@@ -10,3 +10,5 @@ Use cc-stage-cache-qualification and cc_release_evidence cloud-evidence. Transfe
 Use worker_bundle.py prepare/run/verify with pinned code hashes. Public CI synthetic worker proof must contain no private input. Native chart/model execution and actual private transfer require separate qualification.
 
 Use immutable plan_checkpoint.py receipts for completed rhythm tiers with exact native input and prior-plan identity. Restore only verified content; independently validate all five emitted charts. Use audio_worker_probe.py for synthetic cross-runtime PCM qualification; never equate this with native cloud charting.
+
+Use chart-runtime.yml and beat_worker_probe.py to qualify synthetic Beat This inference and upstream GrooveAuthor runtime on Linux. Verify downloaded proof locally. Matching detected beats/downbeats are parity, not ground-truth accuracy; pad/graph loading and simfile parsing are not native pattern generation. Do not transfer owner audio, presets or private engine source to public CI.

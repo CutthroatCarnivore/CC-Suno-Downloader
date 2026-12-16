@@ -27,3 +27,9 @@ Do not commit private databases, requests, results, receipts, audio, personal ar
 plan_checkpoint.py persists immutable results for completed expensive stages. Key each checkpoint by exact source, effective engine/config/runtime hashes, planning parameters and earlier dependent plans. Verify content hashes before restoring; never count a checkpoint as independent chart QC. A new queue revision can use it to avoid redoing completed difficulty planning on interruption.
 
 audio_worker_probe.py compares decoded PCM from an integer-only synthetic fixture across supported FFmpeg runtimes. The CI audio job publishes only a synthetic proof. Verify the returned JSON locally with python3 audio_worker_probe.py --verify result.json. This does not qualify beat inference, resampling, native GrooveAuthor or real catalog audio.
+
+## Synthetic beat and native-runtime qualification
+
+The chart-runtime.yml workflow installs the public Beat This CPU runtime, verifies the official final0 checkpoint SHA-256 before loading it, and runs a generated 24-second fixture. Download synthetic-beat-proof and compare against a local run with beat_worker_probe.py --compare LOCAL.json CLOUD.json. For GrooveAuthor, the probe downloads and hash-verifies the public v1.1.4 Linux archive, then uses the upstream assemblies to load the dance-single pad/graph and parse an original synthetic simfile. It does not use the private production adapter.
+
+Verified run 49761119157: both jobs passed; local comparison found 48 matching beat timestamps and 23 matching detected downbeat timestamps, maximum difference 0 seconds. GrooveAuthor parsed one level-8 chart with 10 events and loaded pad/graph on both systems. The synthetic fixture intends accents every four beats; the 23 detected downbeats are not a ground-truth accuracy pass. These probes establish runtime parity only, not musical accuracy, full native pattern generation, real audio transfer or cloud production throughput.
