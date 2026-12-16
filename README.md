@@ -124,3 +124,7 @@ Use candidate_planner.py for bounded difficulty repair planning, measured candid
 ## Creative intelligence
 
 [Music reference and visual style workflow](docs/creative-intelligence.md): reusable evidence-grounded Suno style libraries, playlist metadata ingestion, visual style families and ChatGPT artwork handoffs.
+
+## Chrome / Brave artwork extension
+
+[CC Suno Artwork Downloader](chrome-extension/suno-artwork-downloader/README.md) adds a one-click download arrow on detected Suno cover images. It is standalone and does not require the Python downloader or Suno Toolkit.
