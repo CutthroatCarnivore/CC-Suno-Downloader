@@ -17,3 +17,9 @@ with tempfile.TemporaryDirectory() as t:
  prior["Medium"].append(144);assert old["prior"]["Medium"]==[48,96]
  assert load(p,old)=={"rows":[48,96]}
 print("Search identity, ladder retry isolation and mutable prior-plan tests passed.")
+
+# A derived identity exported for child workers is not itself a search input.
+with tempfile.TemporaryDirectory() as t:
+ p=Path(t)/"planner.py";p.write_text('import os\nx=os.environ.get("CC_PLAN_CACHE_KEY")\ny=os.environ.get("LADDER_SALT","0")')
+ assert search_context([p],{"LADDER_SALT":"0"})==search_context([p],{"LADDER_SALT":"0","CC_PLAN_CACHE_KEY":"derived"})
+print("Derived cache key exclusion verified.")

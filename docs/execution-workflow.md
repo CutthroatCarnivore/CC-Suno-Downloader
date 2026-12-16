@@ -57,3 +57,7 @@ Local V5 integration smoke: actual Medium rhythm plan saved with 277 rows at a r
 ## Frozen calibration for chart repair
 
 calibration_snapshot.py makes a read-only SQLite backup of the calibration source, fingerprints the snapshot and verifies it after candidate scoring. Use the same snapshot for baseline and candidate independent measurement; do not compare results measured against different calibration states. Retain candidate and baseline SSC hashes in new receipts. Before reusing an old combined-candidate report, verify its exact chart and asset fingerprints and label the measurements historical, not fresh. Never overwrite a live chart or treat structural verification as a playtest.
+
+## Derived cache-key isolation
+
+A derived checkpoint identity exported for child processes is not a search input. Use one effective-search fingerprint, exclude only explicitly derived bookkeeping keys, and compare full inputs before and after the export. If publication rejects a completed candidate, retain the artifact under hold and independently measure a staged copy; do not mark that cache verified.

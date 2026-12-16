@@ -14,3 +14,5 @@ For one-song private worker preparation, use scoped_worker_manifest.py with an e
 Use search_identity.py to bind each rhythm checkpoint to the actual effective search settings, including ladder repair salt and weights, prior rows and budget. Cache keys must include meter-model content, ruler dependencies, native resources, runtime configuration and FFmpeg. Hold unfinished V4 snapshots for revision upgrade; do not silently resume a stale attempt. The V5 reduced-budget smoke verifies save/restore and retry isolation only.
 
 For repair or assembled candidate comparisons, freeze one read-only calibration snapshot with calibration_snapshot.py, measure both charts against it and verify its SHA-256 after use. Verify receipt SSC fingerprints and unchanged ancillary assets; historical reports must be labeled historical rather than fresh scoring. Keep repair attempts isolated and acquire the existing pack then exact UUID locks.
+
+Keep derived checkpoint bookkeeping out of search fingerprints. On a cache publication hold, preserve the candidate and validate a staged copy independently. Do not mark a held cache entry verified or silently migrate old checkpoints.
