@@ -19,3 +19,5 @@ For local export automation, a worker with authorized Mac access may use the ins
 ## Ongoing workflow maintenance
 
 Read docs/charting-workflow.md and docs/stage-cache-quality.md. Use complete content-addressed stage keys and independently validate each candidate. Whenever changing the workflow, update its canonical shared skill, documentation, regression tests and change log together; verify every agent points to the current skill. Keep private installations, source audio, credentials and configuration out of the public repo. State which stages are implemented versus tested.
+
+For targeted musical-follow refinement, onset_optimizer.py can propose within-measure step shifts from actual gameplay audio hits while retaining flow constraints. It is not a native chart generator or independent QC. Validate the meter and full emitted chart with your charting adapter; keep the baseline on any failed gate.
