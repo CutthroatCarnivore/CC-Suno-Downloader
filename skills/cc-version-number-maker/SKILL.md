@@ -54,3 +54,12 @@ def plan(tracks, preferred=(), limit=80):
 ## Multi-genre albums
 
 Keep one number sequence per base title across genres. Different genres can share a base title without being duplicate recordings. Preserve genre and remix wording in the base title. Pass the ID map and per-track genre evidence to cc-suno-take-evaluation. Compare takes within the same genre, source combination and arrangement. Never restart numbering or fill gaps simply because other versions became link-only.
+
+## Covers and descriptive genre words
+
+A Suno cover (song page "Made from … Cover", or `cover_clip_id` / task `cover` in metadata) rides another song's music, so it is its own arrangement even when its genre matches an original take. Covers of the same source can compete with each other; a cover never competes with an original generation, and a cover whose source is unknown stays alone for review. Read the "Made from" section of every take before comparing.
+
+Genre words used only to describe a sound ("piano-house chord stabs", "psytrance bassline", "trap drums") are not genres. Only the genre the style prompt actually declares counts.
+
+Curation rule: keep the best take of each genre + arrangement group public. Only takes that share both genre and arrangement are extras. Visibility changes still need the artist's yes.
+
