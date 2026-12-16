@@ -67,3 +67,23 @@ Final weighted listening rubric: catchiness 25%, chorus/vocal delivery 25%, danc
 The originating local workflow analyzed 34 versions and 102 aligned chorus sections; all 34 chorus enjoyment scans completed, and vocal separation/transcription succeeded on sampled takes. The public copy removes personal paths and third-party assets. Fresh-install compatibility across other systems, arbitrary Suno collection layouts, and the full vocal batch are not established. Windows/Linux browser automation is not supported in this beta. Report issues with redacted logs and never upload credentials or music you do not own.
 
 Code license: MIT (original project code only). Third-party components and model weights retain their respective licenses. Audiobox: https://github.com/facebookresearch/audiobox-aesthetics ; Demucs: https://github.com/facebookresearch/demucs ; Whisper.cpp: https://github.com/ggml-org/whisper.cpp ; MuQ: https://github.com/tencent-ailab/MuQ .
+
+## Agent-friendly charting workflow
+
+The repository includes a portable JSON CLI and reusable [agent skill](skills/cc-suno-chart-assets/SKILL.md) for Claude Code, Codex, ChatGPT or another authorized local worker. Set `CC_SUNO_DATA` to your own storage directory before running commands. No personal catalog, credentials, private paths, model weights or recordings are included.
+
+```sh
+python3 agent_cli.py inspect "https://suno.com/s/YOUR_SHARE_CODE"
+python3 agent_cli.py plan YOUR_EXACT_SONG_UUID
+python3 agent_cli.py analyze YOUR_EXACT_SONG_UUID
+python3 agent_cli.py analyze YOUR_EXACT_SONG_UUID --compute
+python3 agent_cli.py collection-art "https://suno.com/album/YOUR_ALBUM_UUID" --fetch
+```
+
+- Asset planning recognizes `Catalog/Tracks/<uuid>/` (original.wav, original.mp3, lyrics.lrc, cover.jpeg, meta.json), `Downloads-work/<uuid>.<ext>` and `ChartAssets/<uuid>/` (the downloader's title + ID-suffix filenames). Metadata must identify the recording and provide verified duration; alternatively supply `--duration` with verified evidence. Full decoding and source provenance remain separate checks.
+- The analysis cache under `ChartAssets/analysis-cache/` is keyed by exact UUID, audio SHA-256, analysis-code SHA-256, FFmpeg version and explicit target tempo. It is advisory for charting, not a final timing or quality gate.
+- Collection artwork checks the current public cover URL, reuses matching catalog art and writes newly fetched art by content hash. Original files are not overwritten.
+- Audio downloads remain in the existing local browser workflow; this CLI does not start downloads or claim to provide a hosted download API. Reuse existing assets, coordinate one export worker, verify quota changes, and respect authorization and plan restrictions. Use the website for WAV/LRC/track artwork, and appropriate authorized Toolkit controls for MP3 and enhanced LRC when offered.
+- Install or copy the generic skill in your agent's configured skill directory, or reference it from your project instructions. Local charting workflows may supply their own authorized paths and job locks. Never expose the local server externally.
+
+Test the new CLI without actual audio downloads: `python3 tests/test_agent_cli.py`.
