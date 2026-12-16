@@ -1,0 +1,16 @@
+{
+  "url": "https://youtu.be/abcdefghijk",
+  "title": "Fictional reference",
+  "basis": "user_observations",
+  "provenance": "Synthetic independently supplied description",
+  "musical_metadata": {
+    "genre": "uplifting trance",
+    "rhythm": "steady four-on-the-floor",
+    "instrumentation": "bright synth layers",
+    "mood": "euphoric"
+  },
+  "exclude": [
+    "fade out",
+    "unrequested tempo changes"
+  ]
+}

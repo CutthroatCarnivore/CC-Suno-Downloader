@@ -75,3 +75,21 @@ Optional clap_semantic.mjs runs the Xenova/clap-htsat-unfused quantized ONNX con
 The classifier examines three 10-second windows per track and compares a fixed label vocabulary. Top-ranked labels are relative model hypotheses, not calibrated confidence or proven instrument/genre/vocal presence. Cache identity includes audio hash, model receipt, wrapper, runtime and labels. semantic_playlist_review.py combines exact-hash matched model receipts with independently authorized existing production observations, keeps genre groups separate, preserves the private voice settings, and writes review-required Suno proposals. Never turn model suggestions into automatic voice overrides, verified music facts, or paid generation. Preserve disagreements and original source prompts. Actual full local collection tests completed 48/48 detailed and semantic rows; no private audio or model weights published.
 
 Deep Cuts is AGPL-3.0 and includes separately licensed noncommercial Essentia classifier weights; do not install these for commercial production absent appropriate rights. Qwen2-Audio is a larger optional candidate, not installed here. See https://github.com/robertolupi/deep-cuts and https://huggingface.co/laion/clap-htsat-unfused.
+
+## YouTube Data API v3 metadata and independent prompt bridge
+
+youtube_metadata.py uses official videos.list, playlists.list, and playlistItems.list. It supports public video and playlist URLs, paginates up to a caller-specified bound, retains duplicate playlist positions, batches up to 50 distinct video IDs, exposes missing entries and marks incomplete results. Duration is the original ISO 8601 contentDetails.duration field. Timestamp lines are copied from the description, not inferred song structure. The API key comes from YOUTUBE_API_KEY or YOUTUBE_DATA_API_KEY in the process environment; never commit it. HTTP failures are sanitized, requests are spaced by at least 6.1 seconds within one process, and responses are transient display output, not stored automatically.
+
+```sh
+python3 youtube_metadata.py 'https://www.youtube.com/playlist?list=PLAYLIST_ID' --max-items 500
+```
+
+YouTube's developer policies III.E.4 restrict derived data and require refresh/deletion of stored API metadata within 30 days. The separate additional analytics policies require acceptance for approved uses. Do not automatically feed API data into the Suno prompt converter or persist it in the style library without appropriate permission. The reference display is not itself permission to derive prompts. See https://developers.google.com/youtube/terms/developer-policies and https://developers.google.com/youtube/terms/derived-metrics-policy.
+
+metadata_prompt_bridge.py accepts owner-source metadata, independently licensed metadata, independently supplied musical observations or authorized audio analysis. It validates provenance and passes musical fields to the existing Suno compiler and private advanced settings. It accepts a JSON object or array, maintains revisions, and does not infer genre, tempo or instrumentation from titles alone. Use exact external URLs as reference identity; observations must be independently authorized for this use, not copied from restricted API responses. This is a separate prompt-input path, not an override of a platform's permissions.
+
+```sh
+python3 metadata_prompt_bridge.py --input examples/creative/independent-metadata.example.json --profile /path/to/private-profile.json --library /path/to/private-library
+```
+
+Offline fixtures verify multi-page playlists, duplicate and missing IDs, timestamp lines, duration, truncation and revision idempotence. No live authenticated Data API qualification until a user configures a valid key.
