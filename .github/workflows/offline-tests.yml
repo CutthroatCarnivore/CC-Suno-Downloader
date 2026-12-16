@@ -1,0 +1,23 @@
+name: Offline regression tests
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  regression:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Run synthetic tests
+        run: |
+          python3 -m compileall -q -x '/\.git/' .
+          for test in tests/test_*.py tests/smoke.py; do
+            python3 "$test"
+          done
