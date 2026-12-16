@@ -15,3 +15,7 @@ Use the local CC Suno Downloader checkout, with CC_SUNO_DATA set to an authorize
 6. Fully verify source and duration, retain official timed lyrics, use your charting engine's actual audio timing, retime lyrics through its conform map, validate the charts and record exact IDs, source hashes, paths and exceptions. No automatic publication, deletion or chart installation.
 
 For local export automation, a worker with authorized Mac access may use the installed downloader's own helpers. Otherwise route only the missing assets to that worker. Do not expose the loopback site or attempt to bypass a missing authenticated session.
+
+## Ongoing workflow maintenance
+
+Read docs/charting-workflow.md and docs/stage-cache-quality.md. Use complete content-addressed stage keys and independently validate each candidate. Whenever changing the workflow, update its canonical shared skill, documentation, regression tests and change log together; verify every agent points to the current skill. Keep private installations, source audio, credentials and configuration out of the public repo. State which stages are implemented versus tested.

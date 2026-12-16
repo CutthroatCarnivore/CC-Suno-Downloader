@@ -91,3 +91,7 @@ Test the new CLI without actual audio downloads: `python3 tests/test_agent_cli.p
 ## Resumable charting queue
 
 Use [the portable chart queue](docs/charting-workflow.md) to prepare verified Suno rosters, check existing assets, reuse source analysis and resume interrupted jobs. An explicitly configured trusted local staging adapter can connect a chart engine and report QC results. The repository does not bundle the private CC chart engine or automatically install/publish music or charts. Test offline with `python3 tests/test_chart_queue.py`.
+
+### Verified stage caches and candidate review
+
+Reusable adapter modules: [stage cache and quality policy](docs/stage-cache-quality.md). Test with `python3 tests/test_stage_cache_quality.py`.
