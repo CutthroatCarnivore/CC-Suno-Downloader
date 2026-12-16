@@ -8,3 +8,5 @@ Use production_knowledge.py plan on an exact recording ID and requested goals. D
 Read docs/creative-intelligence.md in the public toolkit.
 
 Use resource_guardian.py for a current process-presence review. A user-confirmed idle session can permit bounded heavy-work review even when OBS or ITGmania is open; do not assume app presence proves streaming. Never treat this review as automatic dispatch or permanent override.
+
+Before routing ranked chart repair groups, use catalog_origin_review.py to check explicit simfile origin and cached exact-ID catalog metadata. Hold missing or ambiguous origins; fresh measurements, verified source hashes, locks and isolated staging still required.
