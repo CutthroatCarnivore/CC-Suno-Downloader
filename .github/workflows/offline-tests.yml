@@ -17,6 +17,8 @@ jobs:
           python-version: '3.11'
       - name: Install numeric test dependency
         run: python3 -m pip install numpy
+      - name: Install FFmpeg for local playlist fixture
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
       - name: Run synthetic tests
         run: |
           python3 -m compileall -q -x '/\.git/' .

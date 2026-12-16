@@ -38,3 +38,20 @@ reference_identity.py normalizes Spotify and YouTube song/playlist URLs. Its opt
 local_audio_style.py measures an authorized local file with FFmpeg and NumPy (bounded to 300 seconds). Reports contain tempo-recurrence candidates, approximate mixed-audio key candidates, spectral centroid, low-band energy and eight-second RMS windows, bound to a source hash. These are not ground-truth tempo, instrumentation, genre, vocal identity, or structural section labels. Review octave ambiguity and harmonic uncertainty. Do not insert an unreviewed candidate as an exact BPM/key.
 
 style_condense.py preserves complete clauses rather than silently truncating text. Store full original prompt, omitted clauses and explicit review-required status. The Markdown library renders that evidence alongside the draft. Existing voice/exclusion conflicts must remain blocked.
+
+## Full local playlist analysis
+
+Use local_playlist_audio.py for an entire authorized local collection rather than running individual analyses manually. Provide a local M3U/M3U8 playlist or a JSON roster of title and tracks (each track has id, title, file relative to a selected local root). No remote media URLs, symlinks, path traversal, or automatic audio acquisition are allowed. The tool reuses SHA-256 and analyzer/runtime-bound measurement receipts, deduplicates exact roster IDs, reports missing files, and creates JSON plus PLAYLIST_AUDIO_REPORT.md. Existing reviewed style observations and representative Suno presets can be paired with these measured features; do not infer genre or instrumentation solely from signal statistics.
+
+Install NumPy and FFmpeg in the intended runtime. Optional librosa_reference_check.py uses the ISC-licensed librosa package as a separate beat estimator for a local audio file; its output requires musical interpretation and does not automatically override BPM.
+
+Recommended open-source integrations: https://github.com/watsonbox/exportify (Spotify playlist backup/identity organization only), https://github.com/librosa/librosa (audio analysis), https://github.com/MTG/essentia and https://github.com/robertolupi/deep-cuts (review code and individual model licenses before installing or redistributing). https://github.com/rtfirst/music-analyzer is a candidate agent skill; inspect its implementation before installing. MusicBrainz core recording identities are CC0, but community genre tags are supplementary noncommercial-licensed data and commercial API use requires appropriate terms. No MusicBrainz ingestion is enabled here. Do not bypass streaming platform restrictions via third-party downloaders.
+
+Example:
+
+```sh
+python3 local_playlist_audio.py --root /path/to/authorized/audio --m3u /path/to/local/playlist.m3u --out /path/to/private/report
+python3 librosa_reference_check.py /path/to/authorized/song.wav --out /path/to/private/check.json
+```
+
+A complete 48-recording owner-local batch was verified: 7,019.16 seconds of measured audio, all 48 produced tempo/key candidates, none truncated. Cold measurement 24.990 s; warm cache run 2.063 s. This is local batch analysis, not remote streaming access, exact key/tempo certification, or a universal semantic classifier. Only code and synthetic fixtures are published.
