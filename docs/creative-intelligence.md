@@ -115,3 +115,9 @@ python3 youtube_metadata.py 'https://www.youtube.com/watch?v=VIDEO_ID'
 The configure command uses hidden terminal entry; replacement must be intentional. A configured status does not certify API authentication or permission to derive prompts from API data.
 
 resource_guardian.py checks protected process presence. Open OBS/ITGmania alone does not establish active streaming. Use --owner-confirmed-idle only with explicit current-session confirmation; still limit local concurrency and check capacity. This is a review signal, not an automatic dispatch permission. Do not terminate applications. Private worker provisioning requires separate authorized access.
+
+## Stored chart repair priorities
+
+catalog_repair_priority.py ranks existing read-only Scorecard rescore rows by aggregate deficit per exact pack/song pair. The default threshold is 80, limited to Medium, Hard and Challenge. It distinguishes timing/grid review, other flagged-chart review, and isolated-candidate review. Chart keys and pack/song identities are not Suno IDs: verify the exact recording origin and stage independently before any repair. No files are rewritten, and no jobs are dispatched. The report is bound to its source SHA-256. A low score alone is not grounds to modify a chart.
+
+A local authenticated YouTube Data API check also completed against a public developer playlist: all 75 reported entries were retrieved over multiple pages, zero missing. This verifies live public playlist metadata retrieval, not musical analysis or permission to derive prompts from API responses. Private playlists require appropriate OAuth authorization.

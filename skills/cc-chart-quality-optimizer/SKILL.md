@@ -27,3 +27,5 @@ For repair or assembled candidate comparisons, freeze one read-only calibration 
 Keep derived checkpoint bookkeeping out of search fingerprints. On a cache publication hold, preserve the candidate and validate a staged copy independently. Do not mark a held cache entry verified or silently migrate old checkpoints.
 
 Use cache_qualification.py to check cold/warm receipt identity, explicit artifact membership, hashes and measured stage-only speedup. Warm qualification must forbid cold fallback and use a separate destination. Report native generation separately from timing, setup, staging and independent QC.
+
+Use catalog_repair_priority.py to review stored Scorecard deficits for standard Medium/Hard/Challenge tiers; resolve exact recording origin before staging. Timing/grid or flagged charts require specific diagnosis, not blind arrow optimization. For isolated local repairs only, a current explicit owner-idle confirmation may permit the private optimizer --owner-confirmed-idle option; keep pack/UUID locks and independent calibration/QC. Never treat it as permanent or live-install approval.
