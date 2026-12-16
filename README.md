@@ -87,3 +87,7 @@ python3 agent_cli.py collection-art "https://suno.com/album/YOUR_ALBUM_UUID" --f
 - Install or copy the generic skill in your agent's configured skill directory, or reference it from your project instructions. Local charting workflows may supply their own authorized paths and job locks. Never expose the local server externally.
 
 Test the new CLI without actual audio downloads: `python3 tests/test_agent_cli.py`.
+
+## Resumable charting queue
+
+Use [the portable chart queue](docs/charting-workflow.md) to prepare verified Suno rosters, check existing assets, reuse source analysis and resume interrupted jobs. An explicitly configured trusted local staging adapter can connect a chart engine and report QC results. The repository does not bundle the private CC chart engine or automatically install/publish music or charts. Test offline with `python3 tests/test_chart_queue.py`.
