@@ -1,6 +1,6 @@
 # Install and verify reusable agent skills
 
-This repository contains 25 portable skill definitions. They are instructions and tool workflows, not a grant of provider access. The owner's private production installation additionally has local-only skills and configuration; these must not be replaced by generic copies.
+This repository contains 28 portable skill definitions. They are instructions and tool workflows, not a grant of provider access. The owner's private production installation additionally has local-only skills and configuration; these must not be replaced by generic copies.
 
 Keep the repository in a persistent location and review its code before running:
 

@@ -1,0 +1,72 @@
+{
+  "schema": 1,
+  "styles": {
+    "royal-prismatic-holofoil": {
+      "description": "Ornate gold filigree, embossed metallic lettering, diamond diffraction substrate, selective rainbow reflections, starburst glints, dark contrast, reflective chrome and jewel surfaces; new scene, not copied composition"
+    },
+    "midnight-anime": {
+      "description": "Retro romantic anime/comic, giant golden moon, midnight blue/violet, magenta and cyan, cream italic titles"
+    },
+    "risograph-arcade": {
+      "description": "Cream paper, three ink magenta/cobalt/yellow halftone, brush titles, heartbeat and dance motifs"
+    },
+    "collectible-foil-card": {
+      "description": "Iridescent trading-card layout, ornate border, readable stats only if verified, adult fantasy imagery"
+    },
+    "romantic-fantasy-maximalism": {
+      "description": "Dense colorful illustrated adult romance, jewel colors, fantasy ornaments, layered collage"
+    },
+    "dark-romantic-cinematic": {
+      "description": "Muted warm red and amber, reflective wet surfaces, cinematic adult portrait, low-key shadows"
+    },
+    "arcade-psychedelic-collage": {
+      "description": "Vivid layered psychedelic artwork, neon arcade motifs, dense collage and dramatic typography"
+    },
+    "anime-rival-battle": {
+      "description": "Split opposing warm/cool colors, energetic anime action, focal clash, bold title"
+    },
+    "abstract-powder-object": {
+      "description": "Isolated symbolic object, pink/cyan pigment explosion, high-contrast black or pale backdrop"
+    },
+    "electric-industrial-emblem": {
+      "description": "Centered mechanical emblem, blue radial luminous rays, metallic detail"
+    },
+    "cinematic-symbolic-interior": {
+      "description": "Low-key cinematic architecture and symbolic props, directional light, textured surfaces"
+    },
+    "minimal-photographic-diptych": {
+      "description": "Minimal dark photographic arrangement with contrasting panels and symbolic broken objects"
+    },
+    "festive-maximalism": {
+      "description": "Dense Christmas ornaments, vivid reds, greens, pinks and gold, festive comic energy"
+    },
+    "anatomical-industrial-metal": {
+      "description": "Anatomical heart, distressed black/red/cream typography, industrial horror, ECG motifs"
+    },
+    "diy-production-photo": {
+      "description": "Grainy low-key photographic music workspace, handwritten label, imperfect textures"
+    },
+    "dark-metal-promo": {
+      "description": "Red-black distressed metal design, aggressive typography, dark industrial montage"
+    },
+    "satirical-comic-collage": {
+      "description": "Layered satirical comic panels, stickers, readable speech bubbles, bold hand lettering"
+    },
+    "nightlife-editorial-photo": {
+      "description": "Flash-lit adult group editorial photograph, dark background, large vivid title"
+    },
+    "neon-hiphop-collab": {
+      "description": "Dark performance portraits, red/cyan/magenta neon, grungy bold typography and urban imagery"
+    },
+    "cinematic-road-fire": {
+      "description": "Dark blue night road and warm fire, moody cinematic contrast, minimal prominent title"
+    },
+    "realistic-dancepad-photo": {
+      "description": "Natural phone/flash photograph, recognizable real room, correct pad and realistic proportions, bold graphic title"
+    },
+    "iridescent-fantasy-romance": {
+      "description": "Iridescent rainbow fantasy framing, romantic central adult figures, ornate luminous detail"
+    }
+  },
+  "by_hash": {}
+}

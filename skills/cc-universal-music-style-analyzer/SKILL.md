@@ -1,0 +1,7 @@
+---
+name: cc-universal-music-style-analyzer
+description: Turn authorized music references into reusable Suno style presets
+---
+# Turn authorized music references into reusable Suno style presets
+
+Resolve exact song/album/playlist IDs from Spotify, YouTube, Suno, other supported services or authorized local audio. Use existing exact-ID cached scans first, then official metadata/authorized audio or actual listening. Record observation provenance and coverage; never invent BPM, key, arrangement, or listening. Use music_style_library.py to compile original style and tailored exclusions against the private voice/settings profile; do not include copied lyrics, melodies or another singer's voice. Use cached_suno_style.py for local Suno metadata and genre cluster summaries. For a mixed playlist, separate genres and make representative or evidence-supported new cluster presets. Preserve revisions in MASTER_STYLE_LIBRARY.md, review long or contradictory prompts and do not submit generation automatically. Read docs/creative-intelligence.md.

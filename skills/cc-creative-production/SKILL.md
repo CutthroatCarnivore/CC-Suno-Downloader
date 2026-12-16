@@ -15,3 +15,7 @@ Start with the current private registry and owner-approved exact recording/album
 
 ## Guarded execution (2026-12-15)
 Use the job ledger for approved art and Suno requests. Provider preflight requires observed values or real attachment receipts; no automatic external call is enabled.
+
+
+## Creative intelligence
+Use cc-universal-music-style-analyzer, cc-chatgpt-album-art and cc-visual-style-library for reference imports, exact visual identity and reusable style history. Never equate cached tags with measured audio or a verified handoff with provider execution.

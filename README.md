@@ -119,3 +119,8 @@ Use candidate_planner.py for bounded difficulty repair planning, measured candid
 ## Guarded execution and worker handoff
 
 [Execution safeguards and worker handoff](docs/execution-workflow.md): immutable job ledger, provider preflight checks, deterministic review workers, verified release bundles and stored-metric audits.
+
+
+## Creative intelligence
+
+[Music reference and visual style workflow](docs/creative-intelligence.md): reusable evidence-grounded Suno style libraries, playlist metadata ingestion, visual style families and ChatGPT artwork handoffs.

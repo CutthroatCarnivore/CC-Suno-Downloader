@@ -16,3 +16,7 @@ Use search_identity.py to bind each rhythm checkpoint to the actual effective se
 For repair or assembled candidate comparisons, freeze one read-only calibration snapshot with calibration_snapshot.py, measure both charts against it and verify its SHA-256 after use. Verify receipt SSC fingerprints and unchanged ancillary assets; historical reports must be labeled historical rather than fresh scoring. Keep repair attempts isolated and acquire the existing pack then exact UUID locks.
 
 Keep derived checkpoint bookkeeping out of search fingerprints. On a cache publication hold, preserve the candidate and validate a staged copy independently. Do not mark a held cache entry verified or silently migrate old checkpoints.
+
+
+## Creative intelligence
+Use cc-universal-music-style-analyzer, cc-chatgpt-album-art and cc-visual-style-library for reference imports, exact visual identity and reusable style history. Never equate cached tags with measured audio or a verified handoff with provider execution.

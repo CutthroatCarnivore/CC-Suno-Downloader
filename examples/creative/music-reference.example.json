@@ -1,0 +1,20 @@
+{
+  "url": "https://youtu.be/abcdefghijk",
+  "title": "Synthetic reference",
+  "evidence": [
+    {
+      "method": "user_description",
+      "source": "Fictional example supplied by owner"
+    }
+  ],
+  "observations": {
+    "genre": "uplifting trance",
+    "rhythm": "steady four-on-the-floor",
+    "instrumentation": "piano and bright synth layers",
+    "mood": "euphoric"
+  },
+  "exclude": [
+    "unrequested tempo changes",
+    "fade out"
+  ]
+}
