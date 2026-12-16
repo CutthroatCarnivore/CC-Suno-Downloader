@@ -73,6 +73,12 @@ def render(db):
             v=p["audio_measurements"]
             lines += ["**Local audio measurements — estimates, not approved BPM or key**","", "Tempo candidates: "+", ".join(str(x["bpm"]) for x in v["tempo_candidates"]), "Key candidates: "+", ".join(x["key"] for x in v["key_candidates"]), ""]
 
+        if p.get("detailed_audio_features"):
+            v=p["detailed_audio_features"];f=v["features"]
+            lines += ["**Detailed local excerpt features — not confirmed musical labels**","",f"Excerpt: {v['sample_seconds']} s at {v['sample_start_seconds']} s. Estimated tempo: {f['bpm']} BPM; key candidate: {f['key']} {f['mode']}. Onsets/s: {f['onset_density']}. Excerpt energy trend: {f['energy']['energy_curve']}.",""]
+        if p.get("independent_beat_estimate"):
+            v=p["independent_beat_estimate"]
+            lines += ["**Independent full-file beat estimate**","",f"{v['tempo_estimate']} BPM; {v['beat_count']} detected beats. Review disagreement among estimators before choosing tempo.",""]
     return "\n".join(lines)+"\n"
 
 def update(root,presets):

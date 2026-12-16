@@ -55,3 +55,13 @@ python3 librosa_reference_check.py /path/to/authorized/song.wav --out /path/to/p
 ```
 
 A complete 48-recording owner-local batch was verified: 7,019.16 seconds of measured audio, all 48 produced tempo/key candidates, none truncated. Cold measurement 24.990 s; warm cache run 2.063 s. This is local batch analysis, not remote streaming access, exact key/tempo certification, or a universal semantic classifier. Only code and synthetic fixtures are published.
+
+## Detailed open-source audio features
+
+The MIT-licensed rtfirst/music-analyzer feature extractor is included under vendor/music_analyzer_features with its original copyright, license and pinned upstream commit/hash manifest. Only its local signal-feature module is incorporated; no transcription model, remote analysis, or automatic genre/instrument classifier is bundled. Install NumPy, FFmpeg and librosa 0.11.0 in the intended environment. music_feature_reference.py analyzes a bounded center excerpt, producing BPM/key candidates, chroma, spectral statistics, MFCCs, onset density and energy trends. Upstream confidence values are heuristic scores, not calibrated probabilities. The reported dynamic_range_db is peak-to-mean RMS ratio, not full-recording mastering dynamic range.
+
+detailed_playlist_features.py supports an explicit authorized local roster and cached source/runtime/segment-policy fingerprints. feature_evidence.py attaches detailed receipts to previously measured presets only when audio hashes match; preserve style, voice settings and exclusions. Review differences between full-file and excerpt estimates, particularly half/double-time ambiguity. Never infer a specific instrument or mood solely from MFCCs, chroma or energy. Use reviewed original production observations and separate mixed playlists into compatible directions; record target BPM separately from measured estimates.
+
+Verified local batch: 48 distinct authorized recordings, 30-second center samples, 27.171 seconds cold and 0.676 seconds warm, all 48 cache hits. Detailed receipts and prior full-file evidence were linked to all 48 existing presets. Three separate playlist draft directions were prepared from the original production prompts and measurements; these are creative targets, not classifier output.
+
+Deep Cuts (AGPLv3) is a candidate separate local application, not bundled here. Its Essentia model licenses restrict commercial use; do not enable them in a commercial workflow without appropriate permissions. LAION CLAP and Qwen2-Audio are promising semantic-model candidates; verify exact model license and performance before installing. No semantic neural model was installed or qualified by this integration.

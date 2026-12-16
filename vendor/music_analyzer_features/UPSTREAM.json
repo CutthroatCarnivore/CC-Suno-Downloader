@@ -1,0 +1,9 @@
+{
+  "repository": "https://github.com/rtfirst/music-analyzer",
+  "commit": "4b7faa93d096305f26bdf68d1a48b558a11c687f",
+  "license": "MIT",
+  "files": {
+    "audio_features.py": "8496be441a98bd41eb217e507b2f84420a7f4126616148776be262289dd6b18a",
+    "LICENSE": "fb0fe9cbe964da0c94dc369623ab1b460262ae15769e38c96b082252d5575432"
+  }
+}
