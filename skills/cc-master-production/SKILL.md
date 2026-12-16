@@ -8,3 +8,5 @@ Resolve task, exact IDs, current approved assets and requested scope. Read the e
 
 ## Guarded execution (2026-12-15)
 Use the guarded job ledger and immutable requests for provider or release handoffs. Approval, claim, preflight, submitting and reconciliation are distinct states. Never retry a submitting/uncertain job automatically.
+
+For one-song private worker preparation, use scoped_worker_manifest.py with an explicit minimal file list and verified hashes, then returned_chart_gate.py for structural candidate validation. A local manifest is not remote authorization, provisioning, transport, or execution evidence. Use only a verified authorized private destination; if provisioning is blocked, retain the prepared local handoff, do not bypass the restriction. Reconstruct staged SSC locally with approved audio/lyrics/art and independently measure it before any release.
