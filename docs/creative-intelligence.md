@@ -140,3 +140,7 @@ The scoped Scorecard session is qualified against full legacy score dictionaries
 ## Scoped native repair qualification
 
 A local isolated Hard arrow repair completed using one explicit scoped Scorecard session, followed by an independent legacy verifier check of the changed Hard chart receipt. Exact parity passed. Native footing passed; the candidate was rejected for a lower quality score. The legacy path remains the default, and the private optimizer exposes a batch-bound opt-in for repair and assembly. No live chart was modified; native assembly through the new option is not yet qualified. Do not relax the quality acceptance gate to improve throughput.
+
+## Fresh scoped assembly requalification
+
+The isolated assembly workflow can explicitly requalify an existing combined candidate without replacing historical receipts. Reconstruct the selected chart blocks, check unchanged assets and original fingerprints, independently remeasure all five tiers with the pinned scoped session, rerun native footing and preserve the baseline. A real two-tier combined candidate passed all gates; a separate Hard rhythm attempt was rejected for introducing a longer gap and lower score. No live installation or new accepted repair was performed.
