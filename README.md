@@ -109,3 +109,8 @@ Use candidate_planner.py for bounded difficulty repair planning, measured candid
 ## Master production toolkit
 
 [Unified production workflow](docs/master-production.md): capability routing, creative review, evidence-based take ranking, media prep, release checks, audits, backup verification and 14 reusable workflow skills. Uses existing engines and authorized providers; no automatic publishing.
+
+
+## Install reusable skills
+
+[Skill installation and verification](docs/skill-installation.md): discover and install portable skills for Claude Code and Codex without overwriting any existing private skills. Use `python3 skill_install.py list` first.
