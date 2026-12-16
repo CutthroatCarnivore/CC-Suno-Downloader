@@ -73,6 +73,12 @@ end tell
 end run''',js)
 def open_library():
     subprocess.run(['open','-a','Brave Browser',LIB],check=True)
+def _visible_ids():
+    return json.loads(browser('''JSON.stringify([...document.querySelectorAll("tr[data-id]")].map(e=>e.dataset.id))'''))
+def _show_all_songs():
+    # Fallback when the Toolkit's copy of an album/playlist is missing or stale: newest songs list.
+    browser('''(()=>{let b=[...document.querySelectorAll("button")].find(e=>/^All songs/.test(e.innerText.trim()));if(!b)throw Error("All songs unavailable");b.click();let q=document.querySelector("#lib-query");if(q){q.value="";q.dispatchEvent(new Event("input",{bubbles:true}))}return "OK"})()''')
+    time.sleep(2)
 def prepare(data):
     ids=[t['id'] for t in data['tracks']]
     expected=json.dumps(ids)
@@ -83,12 +89,15 @@ def prepare(data):
     if len(ids)>1:
         title=json.dumps(data['title'])
         res=browser('''(()=>{let name='''+title+''';let candidates=[...document.querySelectorAll("button")].filter(e=>e.innerText.trim()===name||e.innerText.trim().endsWith("] "+name));if(candidates.length!==1)return "No unique matching Toolkit playlist";candidates[0].click();return "OK"})()''')
-        if res!='OK': raise ValueError(res+'; open the corresponding playlist in Toolkit before export.')
+        if res!='OK': _show_all_songs()
+        else:
+            time.sleep(1)
+            if not set(ids).issubset(set(_visible_ids())): _show_all_songs()  # Toolkit playlist cache is stale
     else:
         browser('''(()=>{let b=[...document.querySelectorAll("button")].find(e=>/^All songs/.test(e.innerText));b?.click();let q=document.querySelector("#lib-query");if(!q)throw Error("Search unavailable");q.value='''+json.dumps(ids[0])+''';q.dispatchEvent(new Event("input",{bubbles:true}));return "OK"})()''')
     time.sleep(1)
     result=json.loads(browser('''JSON.stringify([...document.querySelectorAll("tr[data-id]")].map(e=>e.dataset.id))'''))
-    if not set(ids).issubset(set(result)): raise ValueError(f'Only {len(set(ids)&set(result))} of {len(ids)} tracks visible. Refresh Toolkit library and retry.')
+    if not set(ids).issubset(set(result)): raise ValueError(f'Only {len(set(ids)&set(result))} of {len(ids)} tracks visible (playlist and All songs). Click Update in the Toolkit library and retry.')
     return browser('''(()=>{const wanted=new Set('''+expected+''');for(let row of document.querySelectorAll("tr[data-id]")){let c=row.querySelector("input[type=checkbox]");if(c&&c.checked!==wanted.has(row.dataset.id))c.click()}let selected=[...document.querySelectorAll("tr[data-id] input:checked")].map(e=>e.closest("tr").dataset.id);if(selected.length!==wanted.size||selected.some(x=>!wanted.has(x)))throw Error("Selection mismatch");let b=document.querySelector("#lib-download-selected");if(!b||b.disabled)throw Error("Download unavailable");if(!b.title.includes("WAV")){document.querySelector("#lib-download-menu-button").click();document.querySelector("button[data-format=wav]")?.click()}return JSON.stringify({selected:selected.length,format:b.title})})()''')
 def folder(data):
     p=BASE/safe(data['title'])
@@ -132,7 +141,7 @@ def import_zip(data,archive):
             suffix=os.environ.get('CC_TOOLKIT_ARTIST_SUFFIX','').strip()
             if suffix:name=re.sub(r'\s*-\s*'+re.escape(suffix)+r'$','',name,flags=re.I)
             name=unicodedata.normalize('NFC',name)
-            matches=[t for t in tracks if safe(t['title'])==name or t['title']==name]
+            matches=[t for t in tracks if export_helpers.file_key(t['title'])==export_helpers.file_key(name)]
             if len(matches)!=1: continue
             t=matches[0]; dst=p/(safe(t['title'])+' ['+t['id'][:8]+'].wav')
             if dst.exists():continue

@@ -1,6 +1,14 @@
 import os,json,re,time,shutil,unicodedata,zipfile
 from pathlib import Path
 
+def file_key(name):
+    """Compare a track title with a downloaded filename stem.
+    Suno/Toolkit replace characters such as ':' with a space, while safe() uses '_'
+    (e.g. "Crossroads at 4:04" vs "Crossroads at 4 04" vs "Crossroads at 4_04")."""
+    n=unicodedata.normalize('NFC',name)
+    n=re.sub(r'[\\/:*?"<>|_\x00-\x1f]',' ',n)
+    return re.sub(r'\s+',' ',n).strip(' .').casefold()
+
 def download_folder(s):
     p=Path(os.environ.get('CC_BRAVE_PREFERENCES',str(Path.home()/'Library/Application Support/BraveSoftware/Brave-Browser/Default/Preferences'))).expanduser()
     d=Path(json.loads(p.read_text()).get('download',{}).get('default_directory','')).resolve()
@@ -76,7 +84,7 @@ def lyrics_export(s,data):
                     for name,state in snapshot(d,'.lrc').items():
                         if before.get(name)==state:continue
                         f=d/name;n=unicodedata.normalize('NFC',f.stem)
-                        if n==s.safe(t['title']) or re.fullmatch(re.escape(s.safe(t['title']))+r' \(\d+\)',n):
+                        if file_key(re.sub(r' \(\d+\)$','',n))==file_key(t['title']) or file_key(n)==file_key(t['title']):
                             if lrc_ok(s,f,t):out.append(f)
                     return out[0] if len(out)==1 else None
                 src=poll(find,15)
