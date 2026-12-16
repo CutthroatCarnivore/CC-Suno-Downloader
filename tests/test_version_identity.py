@@ -21,3 +21,18 @@ assert len(trial([{},{}]))==2
 assert len(trial([{**base,'source_song_ids':[A,B]},{**base}]))==2
 assert len(trial([{**base,'source_song_ids':[A,B]},{**base,'source_song_ids':[A,B],'style_prompt':'solo acoustic country fiddle banjo roots folk'}]))==2
 print('Eight synthetic composition identity checks passed.')
+
+shared={**base,'source_song_ids':[A,B]}
+def genre_trial(x,y):
+ return trial([{**shared,**x},{**shared,**y}])
+assert len(genre_trial({'genre':'pop'},{'genre':'rock'}))==2
+assert len(genre_trial({'genre':'Eurodance'},{'genre':'euro-dance'}))==1
+assert len(genre_trial({'genre':'trance'},{}))==2
+assert len(genre_trial({'genres':['pop','house']},{'genres':['house','pop']}))==1
+common=' constant tempo male vocal steady beat and crisp clear mix for dancing'
+def style(name):return {'style_prompt':name+common}
+assert len(genre_trial(style('dark psychedelic trance'),style('happy hardcore eurobeat')))==2
+assert len(genre_trial(style('psytrance'),style('trance')))==2
+assert len(genre_trial(style('eurodance'),style('eurobeat')))==2
+assert genre_trial(style('happy hardcore eurobeat'),style('happy hardcore eurobeat'))[0][0]['identity']['genres']==['eurobeat','happy hardcore']
+print('Eight genre grouping checks passed.')

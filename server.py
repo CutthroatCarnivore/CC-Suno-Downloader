@@ -43,9 +43,9 @@ def resolve(url):
         d=re.search(r'"duration":([\d.]+)',b)
         if ident:
             name=html.unescape(m.group(1))
-            tag=re.search(r'"tags":"([^"]*)"',b)
+            tag=re.search(r'"tags":"([^"]*)"',b.split('"title":',2)[1])
             tempo=re.search(r'\b(\d{2,3})\s*BPM',tag.group(1),re.I) if tag else None
-            tracks.setdefault(ident.group(1),dict(id=ident.group(1),title=name,art=art.group(1) if art else '',duration=float(d.group(1)) if d else None,target_bpm=int(tempo.group(1)) if tempo else None))
+            tracks.setdefault(ident.group(1),dict(id=ident.group(1),title=name,art=art.group(1) if art else '',duration=float(d.group(1)) if d else None,target_bpm=int(tempo.group(1)) if tempo else None, **({"style_prompt":tag.group(1)} if tag and tag.group(1) else {})))
     if kind=='song':
         ident=urllib.parse.urlsplit(final).path.split('/')[2]
         if ident not in tracks:

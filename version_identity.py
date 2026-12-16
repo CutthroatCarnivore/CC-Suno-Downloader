@@ -7,7 +7,7 @@ Missing or conflicting evidence produces separate review groups.
 import collections, difflib, json, re, unicodedata, uuid
 from pathlib import Path
 
-METHOD = ('Keep distinct source-song pairs, declared remix/arrangement identities, '
+METHOD = ('Keep different genres, distinct source-song pairs, declared remix/arrangement identities, '
           'and substantially different written lyrics or style prompts separate. '
           'Unknown mashup source IDs are never interpreted as a shared source pair. '
           'Matching lyrics and style may suggest alternate takes, but source identity '
@@ -28,6 +28,42 @@ def ids(value,minimum=2):
             result.append(str(v))
         except (ValueError,TypeError,AttributeError):return None
     return tuple(sorted(result)) if len(result)>=minimum else None
+
+# Prefer explicit metadata. Only infer known genre phrases from the style
+# brief, never lyrics, BPM, artist names or incidental title words.
+GENRES = (
+    ('psytrance', r'psy(?:chedelic)?\s*trance|dark psy'),
+    ('happy hardcore', r'happy hardcore|uk hardcore'),
+    ('drum and bass', r'drum (?:and |n )?bass|dnb'),
+    ('eurodance', r'euro ?dance'), ('eurobeat', r'euro ?beat'),
+    ('nu metal', r'nu ?metal'), ('metalcore', r'metal ?core'),
+    ('hip hop', r'hip ?hop'), ('pop punk', r'pop punk'),
+    ('hardstyle', r'hard ?style'), ('tech house', r'tech house'),
+    ('deep house', r'deep house'), ('progressive house', r'progressive house'),
+    ('trance', r'trance'), ('house', r'house'), ('techno', r'techno'),
+    ('dubstep', r'dubstep'), ('trap', r'trap'), ('hyphy', r'hyphy'),
+    ('reggaeton', r'reggaeton'), ('country', r'country'), ('punk', r'punk'),
+    ('metal', r'metal'), ('rock', r'rock'), ('jazz', r'jazz'),
+)
+
+def genre_key(meta, style):
+    declared = meta.get('genre_id') or meta.get('genre') or meta.get('genres')
+    values = declared if isinstance(declared, (list, tuple)) else [declared or style]
+    found = set()
+    for value in values:
+        text = re.sub(r'[\W_]+', ' ', str(value).casefold().replace('&', ' and ')).strip()
+        if not text:
+            continue
+        if declared:
+            found.add(next((name for name, pat in GENRES if re.fullmatch(pat, text)), text))
+            continue
+        for name, pat in GENRES:
+            pattern = r'\b(?:' + pat + r')\b'
+            if re.search(pattern, text):
+                found.add(name)
+                text = re.sub(pattern, ' ', text)
+    return tuple(sorted(found))
+
 def metadata(t,folder,catalog=None,overrides=None):
     id=t['id']; root=Path(catalog) if catalog else None
     m={}
@@ -46,7 +82,7 @@ def metadata(t,folder,catalog=None,overrides=None):
     arrangement=merged.get('arrangement_id') or merged.get('remix_identity')
     task=str(merged.get('task','')).casefold()
     mashup=bool('mashup' in task or 'mashup' in t['title'].casefold() or pair or m.get('mashup_clip_ids'))
-    return {'sources':pair,'style':style,'arrangement':str(arrangement).strip().casefold() if arrangement else None,'mashup':mashup}
+    return {'genres':genre_key(merged,merged.get('style_prompt') or merged.get('tags') or merged.get('style') or ''),'sources':pair,'style':style,'arrangement':str(arrangement).strip().casefold() if arrangement else None,'mashup':mashup}
 
 def compare(a,b):
     """Return group compatibility and evidence; never use tempo alone as identity."""
@@ -56,6 +92,8 @@ def compare(a,b):
         return False,'different declared arrangement/remix identities'
     if bool(a['arrangement'])!=bool(b['arrangement']):
         return False,'arrangement identity missing on one take'
+    if a.get('genres') != b.get('genres'):
+        return False,'different genres or genre evidence missing on one take'
     lr=ratio(a['lyrics'],b['lyrics'])
     sr=ratio(a['style'],b['style'])
     if lr is not None and lr<.75:
@@ -90,7 +128,7 @@ def partition(rows,tracks,references,folder,catalog=None):
         ref=references.get(r['id'])
         if isinstance(ref,str):ref=tokens(ref)
         e['lyrics']=ref or []
-        r['identity']={'source_song_ids':list(e['sources']) if e['sources'] else None,
+        r['identity']={'genres':list(e['genres']),'source_song_ids':list(e['sources']) if e['sources'] else None,
                        'source_pair_verified':bool(e['sources']),
                        'written_lyrics_available':bool(e['lyrics']),
                        'style_available':bool(e['style']),
@@ -117,6 +155,9 @@ def partition(rows,tracks,references,folder,catalog=None):
         base=batch[0][0]['group']
         for i,cluster in enumerate(clusters,1):
             label=base if len(clusters)==1 else f'{base} [Arrangement {i}]'
+            genres=cluster[0][1]['genres']
+            if genres and len(clusters)>1:
+                label += ' ['+' / '.join(genres)+']'
             members=[]
             for row,e in cluster:
                 row['group']=label
