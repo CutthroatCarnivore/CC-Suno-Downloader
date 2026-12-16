@@ -15,3 +15,5 @@ Use the configured chart adapter, independent QC tool and actual gameplay audio.
 6. Save receipts with source and SSC fingerprints, metrics, checks, elapsed time, and blocked reasons. A staged candidate is not an installed release. Require game/pad playtest and the user's release procedure before replacing any live pack.
 
 Use immutable plan_checkpoint.py receipts for completed rhythm tiers with exact native input and prior-plan identity. Restore only verified content; independently validate all five emitted charts. Use audio_worker_probe.py for synthetic cross-runtime PCM qualification; never equate this with native cloud charting.
+
+The synthetic native_pattern_probe.py validates actual fixed-seed upstream generated note rows and independently expressed footing. Compare the downloaded proof against a local run, then use --emit-fixture to reparse a synthetic SSC locally. Never equate this test with full-song production or measured difficulty ratings; keep the private rhythm planner, approved presets and real recordings out of public CI.

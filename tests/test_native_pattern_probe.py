@@ -1,7 +1,7 @@
-import sys,copy
+import sys,copy,tempfile
 from pathlib import Path
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
-from native_pattern_probe import SPECS,SCOPE,validate,compare
+from native_pattern_probe import SPECS,SCOPE,validate,compare,emit_fixture
 r={"scope":SCOPE,"pad_loaded":True,"graph_loaded":True,"patterns":[]}
 for seed,sub,count in SPECS:
     notes=[[192+i*(48//sub),i%4] for i in range(count)]
@@ -17,3 +17,13 @@ b=copy.deepcopy(r);b["patterns"][0]["notes"][0][0]=193
 try:validate(b);raise AssertionError("off-grid note accepted")
 except ValueError:pass
 print("Synthetic native-pattern receipt tests passed.")
+
+with tempfile.TemporaryDirectory() as tmp:
+    dest=Path(tmp)/"synthetic.ssc"
+    emit_fixture(r,dest)
+    content=dest.read_text()
+    assert content.count("#NOTEDATA:;")==5
+    assert sum(line.rstrip(",") in ("1000","0100","0010","0001") for line in content.splitlines())==184
+    try:emit_fixture(r,dest);raise AssertionError("Existing chart overwritten")
+    except FileExistsError:pass
+print("Synthetic five-chart serialization checks passed.")

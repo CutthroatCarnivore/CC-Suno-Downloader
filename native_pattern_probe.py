@@ -27,9 +27,26 @@ def compare(a,b):
     summary=validate(a);validate(b)
     same=all(x==y for x,y in zip(a["patterns"],b["patterns"]))
     return {**summary,"identical_pattern_and_footing_receipts":same,"pass":same}
+def emit_fixture(receipt,dest):
+    """Serialize verified synthetic note rows to a five-chart SSC for local reparse.
+    Meter labels are fixture labels, not measured production ratings.
+    """
+    validate(receipt)
+    parts=["#VERSION:0.83;","#TITLE:Synthetic Native Pattern Probe;","#ARTIST:Fixture;","#MUSIC:fixture.wav;","#OFFSET:0;","#BPMS:0=120;"]
+    for p,d,m in zip(receipt["patterns"],("Beginner","Easy","Medium","Hard","Challenge"),(7,8,9,11,12)):
+        byrow=dict(p["notes"]);measures=[]
+        for measure in range(p["last"]//192+1):
+            lines=[]
+            for i in range(16):
+                lane=byrow.get(measure*192+i*12)
+                lines.append("0000" if lane is None else "".join("1" if k==lane else "0" for k in range(4)))
+            measures.append("\n".join(lines))
+        parts.extend(("#NOTEDATA:;","#STEPSTYPE:dance-single;","#DESCRIPTION:synthetic fixture;","#DIFFICULTY:"+d+";","#METER:"+str(m)+";","#NOTES:\n"+",\n".join(measures)+"\n;"))
+    with Path(dest).open("x",encoding="utf-8") as f:f.write("\n".join(parts)+"\n")
 def main():
-    p=argparse.ArgumentParser(description=__doc__);p.add_argument("receipt");p.add_argument("--compare");a=p.parse_args()
+    p=argparse.ArgumentParser(description=__doc__);p.add_argument("receipt");p.add_argument("--compare");p.add_argument("--emit-fixture");a=p.parse_args()
     r=json.loads(Path(a.receipt).read_text())
     report=compare(r,json.loads(Path(a.compare).read_text())) if a.compare else {**validate(r),"pass":True}
+    if report["pass"] and a.emit_fixture:emit_fixture(r,a.emit_fixture)
     print(json.dumps(report,indent=2));return 0 if report["pass"] else 1
 if __name__=="__main__":raise SystemExit(main())
