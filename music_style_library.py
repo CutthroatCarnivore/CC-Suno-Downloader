@@ -64,7 +64,7 @@ def clusters(records,profile):
 def render(db):
     lines=["# Master Suno Style Library","","Private working presets — review evidence before generation. No automatic submissions.",""]
     for k,e in sorted(db["entries"].items(),key=lambda x:x[1]["current"]["title"].casefold()):
-        p=e["current"];lines+=["## "+p["title"],"",f"Source: {p['source']}",f"Revision: {len(e['history'])+1} | Audio verified: {p['audio_verified']}","","**Style**","",p["style"],"","**Exclude styles**","",p["exclude"] or "(Not yet specified)","","**Advanced settings**",""]
+        p=e["current"];lines+=["## "+p["title"],"",f"Source: {p['source']}",f"Revision: {len(e['history'])+1} | Audio evidence: {p['audio_verified']} | Status: {p.get('status','review_required')}","","**Style**","",p["style"],"","**Exclude styles**","",p["exclude"] or "(Not yet specified)","","**Advanced settings**",""]
         lines += [f"- {k}: {v}" for k,v in p["settings"].items()]
         lines += ["","**Evidence**",""]+[f"- {x['method']}: {x['source']}" for x in p["evidence"]]+[""]
         if p.get("condensation"):
@@ -79,6 +79,12 @@ def render(db):
         if p.get("independent_beat_estimate"):
             v=p["independent_beat_estimate"]
             lines += ["**Independent full-file beat estimate**","",f"{v['tempo_estimate']} BPM; {v['beat_count']} detected beats. Review disagreement among estimators before choosing tempo.",""]
+        if p.get("semantic_suggestions"):
+            v=p["semantic_suggestions"]
+            lines += ["**Local model suggestions — relative rankings, not verified labels**",""]+[f"- {k}: "+", ".join(x["label"] for x in xs) for k,xs in v["suggestions"].items()]+[""]
+        if p.get("playlist_proposals"):
+            v=p["playlist_proposals"]
+            lines += ["**Playlist review report**","",v["scope"],"",v["report"],""]
     return "\n".join(lines)+"\n"
 
 def update(root,presets):
