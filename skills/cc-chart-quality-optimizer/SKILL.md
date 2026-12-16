@@ -25,3 +25,5 @@ Use search_identity.py to bind each rhythm checkpoint to the actual effective se
 For repair or assembled candidate comparisons, freeze one read-only calibration snapshot with calibration_snapshot.py, measure both charts against it and verify its SHA-256 after use. Verify receipt SSC fingerprints and unchanged ancillary assets; historical reports must be labeled historical rather than fresh scoring. Keep repair attempts isolated and acquire the existing pack then exact UUID locks.
 
 Keep derived checkpoint bookkeeping out of search fingerprints. On a cache publication hold, preserve the candidate and validate a staged copy independently. Do not mark a held cache entry verified or silently migrate old checkpoints.
+
+Use cache_qualification.py to check cold/warm receipt identity, explicit artifact membership, hashes and measured stage-only speedup. Warm qualification must forbid cold fallback and use a separate destination. Report native generation separately from timing, setup, staging and independent QC.

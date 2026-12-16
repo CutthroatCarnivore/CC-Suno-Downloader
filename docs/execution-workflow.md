@@ -61,3 +61,7 @@ calibration_snapshot.py makes a read-only SQLite backup of the calibration sourc
 ## Derived cache-key isolation
 
 A derived checkpoint identity exported for child processes is not a search input. Use one effective-search fingerprint, exclude only explicitly derived bookkeeping keys, and compare full inputs before and after the export. If publication rejects a completed candidate, retain the artifact under hold and independently measure a staged copy; do not mark that cache verified.
+
+## Cold/warm cache qualification
+
+Use cache_qualification.py to compare explicit artifact sets from separate cold and warm destinations. Require a real cold miss and warm hit on the same stage and cache key, positive finite recorded durations, and identical file membership and SHA-256 hashes. Abort a warm-only qualification on cache miss rather than falling back to computation. Independently check the staged SSC, matching source assets and native footing/Scorecard. Stage speedup is not end-to-end throughput. Do not publish private receipts or infer playtest readiness from cache parity.
