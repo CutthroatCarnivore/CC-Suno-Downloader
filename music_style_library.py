@@ -67,6 +67,12 @@ def render(db):
         p=e["current"];lines+=["## "+p["title"],"",f"Source: {p['source']}",f"Revision: {len(e['history'])+1} | Audio verified: {p['audio_verified']}","","**Style**","",p["style"],"","**Exclude styles**","",p["exclude"] or "(Not yet specified)","","**Advanced settings**",""]
         lines += [f"- {k}: {v}" for k,v in p["settings"].items()]
         lines += ["","**Evidence**",""]+[f"- {x['method']}: {x['source']}" for x in p["evidence"]]+[""]
+        if p.get("condensation"):
+            lines += ["**Condensation review required**","", "Full source production prompt:", "",p["condensation"]["original"],"", "Omitted clauses:",""]+["- "+x for x in p["condensation"]["omitted"]]+[""]
+        if p.get("audio_measurements"):
+            v=p["audio_measurements"]
+            lines += ["**Local audio measurements — estimates, not approved BPM or key**","", "Tempo candidates: "+", ".join(str(x["bpm"]) for x in v["tempo_candidates"]), "Key candidates: "+", ".join(x["key"] for x in v["key_candidates"]), ""]
+
     return "\n".join(lines)+"\n"
 
 def update(root,presets):

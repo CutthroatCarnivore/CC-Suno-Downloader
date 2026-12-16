@@ -26,3 +26,15 @@ python3 visual_style_plan.py --registry /path/to/private-registry.json --styles 
 Use the existing creative_bundle.py and art quality review for verified local reference bundles. This toolkit does not install into ChatGPT automatically or enable new provider capabilities. Review actual available tools each session. Public tests use synthetic examples.
 
 Optional --catalog supplies exact cached titles, genre/production tags and hashed local lyric references for the artwork brief. Do not infer lyrics from the title or claim audio analysis from metadata. Refresh live identity/membership before attaching a cover.
+
+## Authorized external references and local audio measurements
+
+reference_identity.py normalizes Spotify and YouTube song/playlist URLs. Its optional --display mode uses the official oEmbed endpoints for supported single items; display metadata is transient and not an input to prompt generation. Spotify developer terms restrict AI ingestion of Spotify content; YouTube API policies restrict audio extraction and aggregation. Use independently supplied musical observations or authorized local audio, not service-ripped audio or platform API content. Do not use this toolkit as a workaround for platform terms. Full playlist API retrieval is not implemented.
+
+- Spotify policy: https://developer.spotify.com/policy
+- Spotify oEmbed: https://developer.spotify.com/documentation/embeds/reference/oembed
+- YouTube policy: https://developers.google.com/youtube/terms/developer-policies
+
+local_audio_style.py measures an authorized local file with FFmpeg and NumPy (bounded to 300 seconds). Reports contain tempo-recurrence candidates, approximate mixed-audio key candidates, spectral centroid, low-band energy and eight-second RMS windows, bound to a source hash. These are not ground-truth tempo, instrumentation, genre, vocal identity, or structural section labels. Review octave ambiguity and harmonic uncertainty. Do not insert an unreviewed candidate as an exact BPM/key.
+
+style_condense.py preserves complete clauses rather than silently truncating text. Store full original prompt, omitted clauses and explicit review-required status. The Markdown library renders that evidence alongside the draft. Existing voice/exclusion conflicts must remain blocked.
