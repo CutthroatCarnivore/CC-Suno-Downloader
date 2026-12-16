@@ -144,3 +144,7 @@ A local isolated Hard arrow repair completed using one explicit scoped Scorecard
 ## Fresh scoped assembly requalification
 
 The isolated assembly workflow can explicitly requalify an existing combined candidate without replacing historical receipts. Reconstruct the selected chart blocks, check unchanged assets and original fingerprints, independently remeasure all five tiers with the pinned scoped session, rerun native footing and preserve the baseline. A real two-tier combined candidate passed all gates; a separate Hard rhythm attempt was rejected for introducing a longer gap and lower score. No live installation or new accepted repair was performed.
+
+## Bounded rhythm proposal screening
+
+The optional rhythm_prefilter.py ranks up to three deterministic native-planner proposals by real-onset share, tap-only pulse coverage and maximum tap gap. It rejects malformed rows, non-improving onset share, coverage loss and longer gaps before expensive native generation. Tap-only proxy results are not independent Scorecard measurements; holds and variable timing can change the final result. Private targeted repair --rhythm-trials requires rhythm mode and adds final independently measured beat coverage/max-gap non-regression to the existing meter, footing and quality gates. Legacy defaults unchanged. No live installation is authorized.
