@@ -5,6 +5,7 @@ on:
     branches: [main]
     paths:
       - beat_worker_probe.py
+      - native_pattern_probe.py
       - probes/grooveauthor/**
       - .github/workflows/chart-runtime.yml
 permissions:
@@ -50,6 +51,7 @@ jobs:
           graph="$(find /tmp/ga -name dance-single.fsg -type f -print -quit)"
           test -n "$assembly" && test -n "$graph"
           dotnet run --project probes/grooveauthor/Probe.csproj -p:GaBundle="$(dirname "$assembly")" -- "$(dirname "$graph")" native-proof
+          python3 native_pattern_probe.py native-proof/result.json
       - uses: actions/upload-artifact@v4
         with:
           name: synthetic-grooveauthor-proof
