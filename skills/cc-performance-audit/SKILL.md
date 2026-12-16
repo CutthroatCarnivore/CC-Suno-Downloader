@@ -8,3 +8,5 @@ Use studio/cc_studio.py private audit and stage_metrics receipts. Separate fresh
 
 ## Guarded execution (2026-12-15)
 Use metric_audit.py for stored metric review and timing summaries. Distinguish raw measured fractions, missing measurements, historical calibrated scores and fresh rescoring.
+
+For repair or assembled candidate comparisons, freeze one read-only calibration snapshot with calibration_snapshot.py, measure both charts against it and verify its SHA-256 after use. Verify receipt SSC fingerprints and unchanged ancillary assets; historical reports must be labeled historical rather than fresh scoring. Keep repair attempts isolated and acquire the existing pack then exact UUID locks.
