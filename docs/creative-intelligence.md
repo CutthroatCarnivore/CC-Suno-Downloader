@@ -93,3 +93,11 @@ python3 metadata_prompt_bridge.py --input examples/creative/independent-metadata
 ```
 
 Offline fixtures verify multi-page playlists, duplicate and missing IDs, timestamp lines, duration, truncation and revision idempotence. No live authenticated Data API qualification until a user configures a valid key.
+
+## Unified knowledge and review orchestration
+
+production_knowledge.py index builds a read-only private exact-recording-ID snapshot from the existing creative registry, style library, catalog and isolated chart queue receipts. It includes source hashes, local asset existence, evidence fields and coverage counts. Active Scorecard counts are reported separately, not guessed from song titles. An index is not a live catalog scan or an independent chart rescore. Use plan with an exact ID, requested goals (style/art/chart/release/review), and --busy when streaming or playing. Plans are review-only dependency descriptions: no dispatch, approval, paid generation or live installation. Recheck source hashes, resource use and actual prerequisites before executing.
+
+production_feedback.py records explicitly observed owner feedback against a hashed local artifact and canonical recording ID. Stable event IDs prevent duplicate or conflicting journal entries. Playtest review is grouped by exact artifact revision and uses the existing feedback planner. No synthetic approval should enter the real journal; no model training or automatic repair is performed. Review current artifact identity before applying feedback.
+
+Private snapshots and feedback journals must not be committed. Use the existing job ledger and pack/UUID locks for actual approved execution. Heavy work must defer while the local game/stream is active unless a separately qualified private worker is available.
