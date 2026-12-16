@@ -1,0 +1,6 @@
+<Project Sdk="Microsoft.NET.Sdk"><PropertyGroup><OutputType>Exe</OutputType><TargetFramework>net10.0</TargetFramework><ImplicitUsings>disable</ImplicitUsings></PropertyGroup><ItemGroup>
+<Reference Include="StepManiaLibrary"><HintPath>$(GaBundle)/StepManiaLibrary.dll</HintPath></Reference>
+<Reference Include="Fumen"><HintPath>$(GaBundle)/Fumen.dll</HintPath></Reference>
+<Reference Include="MathNet.Numerics"><HintPath>$(GaBundle)/MathNet.Numerics.dll</HintPath></Reference>
+<Reference Include="Concentus"><HintPath>$(GaBundle)/Concentus.dll</HintPath></Reference>
+</ItemGroup></Project>
