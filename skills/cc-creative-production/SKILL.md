@@ -12,3 +12,6 @@ Start with the current private registry and owner-approved exact recording/album
 4. For Suno, use cc-suno-run-prep and the owner's existing authenticated generation skill. Check all fields and submit only the explicitly authorized number of runs. Verify resulting exact IDs and preserve separate takes.
 5. Record provenance, approval, prompt version, output hashes, and exact album/track mappings. Only promote verified approved outputs; no automatic upload, publication, deletion, or replacement.
 6. Update the canonical skill, private registry, tests and changelog together. Publish portable code and examples only; never personal photographs, voice names, unpublished lyrics, tokens or private manifests.
+
+## Guarded execution (2026-12-15)
+Use the job ledger for approved art and Suno requests. Provider preflight requires observed values or real attachment receipts; no automatic external call is enabled.

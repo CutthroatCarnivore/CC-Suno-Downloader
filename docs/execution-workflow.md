@@ -1,0 +1,23 @@
+# Execution safeguards and worker handoff
+
+Use job_ledger.py for explicit local draft approval, ownership, preflight, submission barrier and result reconciliation. It does not authenticate an owner or execute external calls: trust only an authorized local operator/worker. The request is immutable and content-addressed; intentional repeats require a separately approved distinct request. Art and Suno jobs require a provider preflight receipt bound to the exact request digest before marking submitting. Once submitting or uncertain, never automatically retry. Reconcile actual provider history and exact returned IDs first. A receipt must come from real tool observations, not copied intended values.
+
+provider_guard.py validates observed Suno fields and exact attached reference SHA-256 receipts. It does not upload, click Create, or supply credentials. Use the installed authenticated generation skill and an authorized supported provider. If the tool cannot directly receive the files, leave the job blocked. Local-only job review controls are part of the owner's private studio installation, not hosted by this repository.
+
+worker_bundle.py creates content-addressed deterministic review requests (lyrics, highlights, takes, audit) and verifies the returned result against the same pinned code and input. This qualifies only the listed pure-Python tasks, not native chart generation, model inference or paid provider actions. Use synthetic inputs for public CI; never upload private material. The cloud smoke job publishes only a synthetic result artifact. An owner-approved private transfer and separately qualified runtime are required for real recordings.
+
+release_bundle.py creates a new verified archive from an explicitly approved metadata and asset manifest. It validates input and archive content hashes; it does not decode audio, certify rights, meet every distributor requirement or submit a release.
+
+metric_audit.py ranks stored chart metrics and summarizes timing observations. It never substitutes raw onset fraction for calibrated Scorecard results or claims that stored data was freshly measured. Run the actual Scorecard and independent native QC separately.
+
+Examples:
+```sh
+python3 job_ledger.py --db private-jobs.db prepare suno private-draft.json --actor local-worker
+python3 job_ledger.py --db private-jobs.db list
+python3 worker_bundle.py prepare lyrics examples/studio/lyric-review.json synthetic-job.json --scope synthetic
+python3 worker_bundle.py run synthetic-job.json synthetic-result.json
+python3 worker_bundle.py verify synthetic-job.json synthetic-result.json
+python3 release_bundle.py private-release.json --root /path/to/private-assets --out release.zip
+```
+
+Do not commit private databases, requests, results, receipts, audio, personal artwork or voice profiles. The public CI tests use fixtures only.

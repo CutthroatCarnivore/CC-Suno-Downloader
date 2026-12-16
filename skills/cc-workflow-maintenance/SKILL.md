@@ -14,3 +14,6 @@ Before each change, identify the real bottleneck from stage timing, cache misses
 - For ongoing improvement, review blocked jobs, slow stages, cache misses and measured chart weaknesses; choose the highest-value next bounded experiment. Do not invent throughput numbers, claim automatic cloud processing or install a candidate without all existing release gates.
 
 Use skill_install.py list/check/install for public skill discovery and conflict-safe installation. Never replace a customized private skill with a portable one; verify canonical links and reload active sessions.
+
+## Guarded execution (2026-12-15)
+Run all regression tests and synthetic cloud worker proof; record exact results and unresolved runtime qualification. Maintain the canonical local skills and public portable docs in the same change.

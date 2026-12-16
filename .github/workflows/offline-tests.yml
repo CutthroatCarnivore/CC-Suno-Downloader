@@ -21,3 +21,21 @@ jobs:
           for test in tests/test_*.py tests/smoke.py; do
             python3 "$test"
           done
+  worker-smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Execute synthetic portable worker
+        run: |
+          mkdir -p worker-proof
+          python3 worker_bundle.py prepare lyrics examples/studio/lyric-review.json worker-proof/job.json --scope synthetic
+          python3 worker_bundle.py run worker-proof/job.json worker-proof/result.json
+          python3 worker_bundle.py verify worker-proof/job.json worker-proof/result.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: synthetic-worker-proof
+          path: worker-proof/

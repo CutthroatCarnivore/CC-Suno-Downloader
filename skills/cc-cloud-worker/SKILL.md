@@ -5,3 +5,6 @@ description: Scoped private cloud processing and return validation
 # Scoped private cloud processing and return validation
 
 Use cc-stage-cache-qualification and cc_release_evidence cloud-evidence. Transfer minimal approved assets only to authorized workers; never credentials, whole catalog, private voice or unapproved recordings. Pin software, model, runtime, presets, dependencies and expected outputs with hashes. Test synthetic inputs and cold/warm benchmarks first. Independently validate returned artifacts locally, especially native charts. No cloud worker is qualified simply by creating a manifest.
+
+## Guarded execution (2026-12-15)
+Use worker_bundle.py prepare/run/verify with pinned code hashes. Public CI synthetic worker proof must contain no private input. Native chart/model execution and actual private transfer require separate qualification.
