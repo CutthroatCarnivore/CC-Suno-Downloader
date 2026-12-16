@@ -50,3 +50,7 @@ def plan(tracks, preferred=(), limit=80):
         raise ValueError("Review title length before applying")
     return [{"id": k, "before": v, "after": result[k]} for k, v in titles.items()]
 ```
+
+## Multi-genre albums
+
+Keep one number sequence per base title across genres. Different genres can share a base title without being duplicate recordings. Preserve genre and remix wording in the base title. Pass the ID map and per-track genre evidence to cc-suno-take-evaluation. Compare takes within the same genre, source combination and arrangement. Never restart numbering or fill gaps simply because other versions became link-only.
