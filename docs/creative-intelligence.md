@@ -128,3 +128,7 @@ calibration_batch.py creates a private frozen SQLite copy in an explicitly chose
 
 ### Chart origin review before repair
 Run catalog_origin_review.py against the existing catalog_repair_priority report and configured local active pack and catalog roots. This reads one unambiguous simfile header per group, fingerprints the file, and matches canonical explicit Suno origin to cached catalog metadata. Missing, unsupported or conflicting origins and ambiguous simfiles remain review-only. Local asset presence is not content validation. Stored scores must still be freshly measured and source assets verified before isolated staging. Never merge title-matched remixes or silently change active packs. No private report is to be published.
+
+## Scoped Scorecard evaluation session (qualification)
+
+scorecard_session.py loads only active latest gold calibration rows and the exact target CC pack from a verified frozen calibration batch. It retains the original scorer and its reference pools. Fully independently measured non-gold candidate charts are scored using a per-call identity overlay; old and new same-song patterns are excluded by the original scorer. No candidate mutations are accumulated across calls. Sessions are single-threaded, pack-bound, and require fresh source measurement outside the session. They do not replace audio/timing/footing verification, installation approval, or full rescan. Requalify exact parity with the full legacy store-and-score path after Scorecard changes and before deployment.
