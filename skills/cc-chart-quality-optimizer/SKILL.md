@@ -33,3 +33,5 @@ Use catalog_repair_priority.py to review stored Scorecard deficits for standard 
 Use calibration_batch.py create/verify to pin one explicit frozen calibration batch for isolated comparisons. Private targeted repairs accept --calibration-batch. Reuse identical reference bytes for baseline/candidate; no claim of latest calibration on reuse. Never publish the private DB or trust incomplete receipts.
 
 For isolated rhythm repairs, opt-in --rhythm-trials 1–3 screens deterministic proposals for onset-share improvement, tap-gap and coverage preservation. It does not replace fresh Scorecard measurements or native footing; preserve baseline if no proposal passes. Legacy defaults unchanged.
+
+Optional --window-onset with onset mode uses coordinated bounded baseline-preserving windows (window_onset_search.py). Treat its tap metrics as proxies only; retain existing meter, footing, independent quality and gap/coverage gates. Do not install automatically.

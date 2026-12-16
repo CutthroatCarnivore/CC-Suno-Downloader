@@ -148,3 +148,7 @@ The isolated assembly workflow can explicitly requalify an existing combined can
 ## Bounded rhythm proposal screening
 
 The optional rhythm_prefilter.py ranks up to three deterministic native-planner proposals by real-onset share, tap-only pulse coverage and maximum tap gap. It rejects malformed rows, non-improving onset share, coverage loss and longer gaps before expensive native generation. Tap-only proxy results are not independent Scorecard measurements; holds and variable timing can change the final result. Private targeted repair --rhythm-trials requires rhythm mode and adds final independently measured beat coverage/max-gap non-regression to the existing meter, footing and quality gates. Legacy defaults unchanged. No live installation is authorized.
+
+## Coordinated baseline-preserving onset search
+
+window_onset_search.py searches bounded windows of neighboring notes using a dynamic program. It preserves step count, first/last note, per-measure count, sixteenth-grid alignment, maximum tap gap, tap coverage and fast-transition count; it only takes windows with increased detected onset hits. Individual notes may shift at most two sixteenths. Tap-only proxies do not establish hold-aware flow, independent sync or playability. The private repair entry point exposes opt-in --window-onset with onset mode, preserving meter, native footing, independent quality and final gap/coverage gates. No live installation.
