@@ -8,6 +8,7 @@ import collections, difflib, json, re, unicodedata, uuid
 from pathlib import Path
 
 METHOD = ('Keep different genres, distinct source-song pairs, declared remix/arrangement identities, '
+          'Suno covers built on different source songs (or on none), '
           'and substantially different written lyrics or style prompts separate. '
           'Unknown mashup source IDs are never interpreted as a shared source pair. '
           'Matching lyrics and style may suggest alternate takes, but source identity '
@@ -46,6 +47,10 @@ GENRES = (
     ('metal', r'metal'), ('rock', r'rock'), ('jazz', r'jazz'),
 )
 
+SOUND_WORDS = (r'(?:chords?|stabs?|leads?|bass(?:line)?s?|synths?|pads?|pianos?|kicks?|drums?|'
+               r'grooves?|riffs?|guitars?|vocals?|samples?|arps?|plucks?|hats?|snares?|claps?|'
+               r'elements?|influences?|feel|flavou?r|vibes?|textures?|fx)')
+
 def genre_key(meta, style):
     declared = meta.get('genre_id') or meta.get('genre') or meta.get('genres')
     values = declared if isinstance(declared, (list, tuple)) else [declared or style]
@@ -58,7 +63,9 @@ def genre_key(meta, style):
             found.add(next((name for name, pat in GENRES if re.fullmatch(pat, text)), text))
             continue
         for name, pat in GENRES:
-            pattern = r'\b(?:' + pat + r')\b'
+            # Skip a genre word used only to describe a sound ("piano-house
+            # chord stabs", "psytrance bassline", "trap drums").
+            pattern = r'\b(?:' + pat + r')\b(?!\s+' + SOUND_WORDS + r'\b)'
             if re.search(pattern, text):
                 found.add(name)
                 text = re.sub(pattern, ' ', text)
@@ -81,6 +88,13 @@ def metadata(t,folder,catalog=None,overrides=None):
     style=tokens(merged.get('style_prompt') or merged.get('tags') or merged.get('style'))
     arrangement=merged.get('arrangement_id') or merged.get('remix_identity')
     task=str(merged.get('task','')).casefold()
+    # A Suno cover rides another song's music, so it is its own arrangement:
+    # covers of the same source can group, a cover never groups with an
+    # original generation, and a cover with an unknown source stays alone.
+    cover=merged.get('cover_clip_id') or merged.get('cover_source_id') or merged.get('covered_clip_id')
+    if not arrangement and (cover or 'cover' in task):
+        try:arrangement='cover:'+str(uuid.UUID(str(cover)))
+        except (ValueError,TypeError,AttributeError):arrangement='cover-unverified:'+str(id)
     mashup=bool('mashup' in task or 'mashup' in t['title'].casefold() or pair or m.get('mashup_clip_ids'))
     return {'genres':genre_key(merged,merged.get('style_prompt') or merged.get('tags') or merged.get('style') or ''),'sources':pair,'style':style,'arrangement':str(arrangement).strip().casefold() if arrangement else None,'mashup':mashup}
 
