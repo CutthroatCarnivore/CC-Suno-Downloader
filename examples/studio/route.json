@@ -1,0 +1,25 @@
+{
+  "task": "chart",
+  "heavy": true,
+  "workers": [
+    {
+      "id": "local-example",
+      "available": true,
+      "capabilities": [
+        "native_chart_engine",
+        "shared_storage"
+      ],
+      "load": 0,
+      "cost_rank": 1,
+      "playing_or_streaming": false
+    },
+    {
+      "id": "cloud-example",
+      "available": false,
+      "capabilities": [
+        "compatible_runtime"
+      ],
+      "load": 0
+    }
+  ]
+}

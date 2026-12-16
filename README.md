@@ -104,3 +104,8 @@ Use candidate_planner.py for bounded difficulty repair planning, measured candid
 ## Creative production skills
 
 [Reference-aware album/track art, lyrics and Suno draft workflow](docs/creative-workflow.md). Includes a portable reference selector, verified local attachment bundles, and seven reusable skills. Private imagery and settings stay local.
+
+
+## Master production toolkit
+
+[Unified production workflow](docs/master-production.md): capability routing, creative review, evidence-based take ranking, media prep, release checks, audits, backup verification and 14 reusable workflow skills. Uses existing engines and authorized providers; no automatic publishing.

@@ -1,0 +1,41 @@
+{
+  "schema": 1,
+  "notes": "Draft templates only; choose exact BPM, key, genre and voice per brief. No automatic submission.",
+  "presets": [
+    {
+      "id": "melodic-happy-hardcore",
+      "bpm": 174,
+      "style": "Melodic happy hardcore, rounded supersaws, piano trance, offbeat bass, steady four-on-the-floor kick, clear rhythmic hooks",
+      "exclude": "tempo change, slowdown, harsh screeching leads, fade out",
+      "lyric": "Specific romantic imagery, witty wordplay, memorable compact hook"
+    },
+    {
+      "id": "eurobeat",
+      "bpm": 160,
+      "style": "Driving Eurobeat, bright synth brass, steady kick, galloping bass, energetic melodic chorus",
+      "exclude": "tempo change, slowdown, swing, fade out",
+      "lyric": "Playful rhythmic phrases and energetic hook"
+    },
+    {
+      "id": "nu-metal-rap-rock",
+      "bpm": 140,
+      "style": "Drop-tuned guitar, syncopated palm-muted riff, steady grid, rhythmic rap verses, emphatic sung hook, heavy breakdown",
+      "exclude": "tempo change, fade out, acoustic ballad",
+      "lyric": "Specific conflict, internal rhyme, punchlines and forceful delivery"
+    },
+    {
+      "id": "uplifting-trance",
+      "bpm": 140,
+      "style": "Uplifting trance, steady kick, piano motifs, rolling bass and smooth arpeggios",
+      "exclude": "tempo change, slowdown, harsh noise, fade out",
+      "lyric": "Short singable phrases and developed melodic refrain"
+    },
+    {
+      "id": "bay-area-rap",
+      "bpm": 100,
+      "style": "Bay Area hip-hop inspired bounce, tight drum pocket, syncopated bass and clear rhythm",
+      "exclude": "tempo change, fade out, swing if not requested",
+      "lyric": "Clever concrete wordplay and conversational cadence"
+    }
+  ]
+}
