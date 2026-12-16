@@ -152,3 +152,7 @@ The optional rhythm_prefilter.py ranks up to three deterministic native-planner 
 ## Coordinated baseline-preserving onset search
 
 window_onset_search.py searches bounded windows of neighboring notes using a dynamic program. It preserves step count, first/last note, per-measure count, sixteenth-grid alignment, maximum tap gap, tap coverage and fast-transition count; it only takes windows with increased detected onset hits. Individual notes may shift at most two sixteenths. Tap-only proxies do not establish hold-aware flow, independent sync or playability. The private repair entry point exposes opt-in --window-onset with onset mode, preserving meter, native footing, independent quality and final gap/coverage gates. No live installation.
+
+## Bounded parallel verification
+
+Two explicit isolated verification jobs, distinct recording IDs and pack scopes, single-threaded subprocesses, deadline and cleanup. Real two-song qualification returned exact serial/parallel parity for ten chart dictionaries. This is verification only; no native generation or live installation. Respect protected application activity and explicit session-specific idle confirmation.
