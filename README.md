@@ -30,7 +30,18 @@ python3 server.py --open
 
 Open http://127.0.0.1:8768/ on the Mac. Keep the terminal running. The server binds to loopback only, with request-token checks; do not expose it to the internet. To use automated Toolkit export, set Brave's download location inside CC_SUNO_DATA, keep Brave signed in, enable the browser's Apple Events JavaScript setting only if you trust your local automation, and sync the matching playlist in Toolkit. macOS may request Automation permission. Public URL metadata and third-party UI selectors can change. If export fails, export via an authorized method instead and place files in the collection directory.
 
-Manual workflow: Inspect URL, then use the reported title and Suno ID to name each bundle `Title [first8-of-ID].wav`, `.lrc`, and `.jpg` or `.png`. Verify bundle, then run Best Version Picker. For chorus matching, provide `written_lyric_references.json` in the collection folder as a mapping of full song IDs to original lyrics, including [Chorus] labels. Toolkit may populate these references when the matching library is visible. Use exact matching recordings and timestamps. Explicit version suffixes such as (Version 1) group alternates.
+Manual workflow: Inspect URL, then use the reported title and Suno ID to name each bundle `Title [first8-of-ID].wav`, `.lrc`, and `.jpg` or `.png`. Verify bundle, then run Best Version Picker. For chorus matching, provide `written_lyric_references.json` in the collection folder as a mapping of full song IDs to original lyrics, including [Chorus] labels. Toolkit may populate these references when the matching library is visible. Use exact matching recordings and timestamps. Explicit version suffixes such as (Version 1) identify candidate alternates; composition evidence determines whether they can share a review group.
+
+### Mashup-aware composition identity
+
+A shared title is not sufficient to declare two recordings duplicates. The picker now compares known source-song ID sets (order-independent), declared remix/arrangement identities, written lyric similarity and style prompts. Different source combinations or substantial arrangement conflicts remain separate. Unknown or zero-filled source IDs are not treated as proof of a matching mashup. When source IDs are unavailable, closely matching written lyrics and style can suggest candidate alternates, but the grouping is provisional and flagged for review. Insufficient evidence keeps recordings separate. Tempo alone is not an identity test, and the tool does not establish musical identity by listening.
+
+Optional local metadata can be supplied in `version_identity_overrides.json` inside the collection folder, keyed by each full recording ID. Supported fields include `source_song_ids` (a list of real source recording UUIDs), `arrangement_id` or `remix_identity`, and `style_prompt`. Use the same arrangement identifier for genuine alternate takes and different identifiers for materially distinct arrangements. Existing exact-ID `Catalog/Tracks/<id>/meta.json` files under the configured data root are also read when present. Lyrics come from the written lyric references described above. Never invent source IDs.
+
+The resulting `version_identity_report.json` records group membership and review flags. Re-run Best Version Picker to refresh older title-only reports. Review uncertain groups before removing memberships; the public tool does not edit Suno albums or playlists automatically.
+
+Regression tests: `python3 tests/test_version_identity.py` and `python3 tests/smoke.py`.
+
 
 Environment variables (set before launch):
 - CC_SUNO_DATA: output directory (default ~/Music/CC Suno Downloads).

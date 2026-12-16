@@ -129,13 +129,13 @@ def run(server,data):
     # Two workers max, one ffmpeg decoding thread apiece. No network calls for audio analysis.
     with concurrent.futures.ThreadPoolExecutor(max_workers=2) as pool:
         rows=list(pool.map(lambda t:measure(server,folder,t),tracks))
-    groups=collections.OrderedDict()
-    # Only collapse explicit numbered variants; unrelated duplicate titles remain separate.
-    for r in rows:
-        key=r['group'].casefold() if r['version'] is not None else r['id']
-        groups.setdefault(key,[]).append(r)
+    import version_identity
+    base=getattr(server,'BASE',None)
+    catalog=Path(base)/'Catalog'/'Tracks' if base else None
+    groups,identity_audit=version_identity.partition(rows,tracks,references,folder,catalog)
+    (folder/'version_identity_report.json').write_text(json.dumps({'method':version_identity.METHOD,'groups':identity_audit},indent=2,ensure_ascii=False))
     ranked=[]
-    for g in groups.values():
+    for g in groups:
         measured=[r for r in g if 'error' not in r]
         fallback=intended_lyrics(folder,g[0]['group'])
         for r in measured:
@@ -183,9 +183,9 @@ def run(server,data):
             if len(order)<len(g):reasons.append('At least one competing take could not be analyzed.')
             return reasons
         ranked.append(dict(song=g[0]['group'],album_winner=album[0]['id'] if album else None,stamina_winner=stamina[0]['id'] if stamina else None,album_reason=explanation(album,'album_score'),stamina_reason=explanation(stamina,'stamina_score'),takes=album+[r for r in g if 'error' in r]))
-    result={'title':data['title'],'track_count':len(rows),'song_count':len(groups),'groups':ranked,'method':'Provisional signal-based ranking: mix headroom and loudness, beat periodicity, tempo consistency, low-band continuity, and available written-lyric agreement. No listening, singer identification, melody/hook judgment, or pronunciation analysis; review the recommended tracks before distribution. Missing audio is excluded; missing lyrics are explicitly reported. Scores are not commercial-quality probabilities.'}
+    result={'title':data['title'],'track_count':len(rows),'song_count':len(groups),'groups':ranked,'identity_method':version_identity.METHOD,'identity_review_required':any(g['review_required'] for g in identity_audit),'method':'Provisional signal-based ranking: mix headroom and loudness, beat periodicity, tempo consistency, low-band continuity, and available written-lyric agreement. No listening, singer identification, melody/hook judgment, or pronunciation analysis; review the recommended tracks before distribution. Missing audio is excluded; missing lyrics are explicitly reported. Scores are not commercial-quality probabilities.'}
     (folder/'best_version_picker.json').write_text(json.dumps(result,indent=2,ensure_ascii=False))
-    md=['# '+data['title']+' — Best Version Picker','',result['method'],'','## Provisional final album cut','']
+    md=['# '+data['title']+' — Best Version Picker','',result['method'],'',result['identity_method'],'','## Provisional final album cut','']
     for i,g in enumerate(ranked,1):
         w=next((x for x in g['takes'] if x['id']==g['album_winner']),None)
         sw=next((x for x in g['takes'] if x['id']==g['stamina_winner']),None)
