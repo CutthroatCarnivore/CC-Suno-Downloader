@@ -1,0 +1,8 @@
+{
+  "title": "Example Track (Version 1)",
+  "lyrics": "[Verse]\nWrite an original verse here\n[Chorus]\nWrite an original hook here\n[End]",
+  "style": "Melodic dance music; strong steady kick",
+  "exclude": "tempo change, fade out",
+  "bpm": 174,
+  "key": "A minor"
+}

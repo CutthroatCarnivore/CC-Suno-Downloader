@@ -1,0 +1,11 @@
+{
+  "voice": "Owner-approved voice (replace)",
+  "weirdness": 15,
+  "style_influence": 100,
+  "audio_influence": 100,
+  "variety": 0,
+  "vocal_gender": "male",
+  "personalize": false,
+  "max_mode": false,
+  "duration": "3:30"
+}

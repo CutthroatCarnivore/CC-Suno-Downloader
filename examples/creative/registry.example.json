@@ -1,0 +1,46 @@
+{
+  "schema": 1,
+  "albums": [
+    {
+      "id": "example-album",
+      "title": "Example Album",
+      "refs": [
+        "album-style"
+      ],
+      "characters": [
+        "artist"
+      ],
+      "style": "Use the verified album reference",
+      "forbidden": [
+        "unapproved mascot"
+      ]
+    }
+  ],
+  "characters": {
+    "artist": {
+      "refs": [
+        "artist-identity"
+      ]
+    }
+  },
+  "tracks": {},
+  "references": [
+    {
+      "id": "album-style",
+      "role": "style",
+      "path": "album-cover.jpg",
+      "sha256": "REPLACE_WITH_ACTUAL_SHA256",
+      "status": "approved",
+      "source": "Owner-approved fictional example"
+    },
+    {
+      "id": "artist-identity",
+      "role": "identity",
+      "path": "artist-photo.jpg",
+      "sha256": "REPLACE_WITH_ACTUAL_SHA256",
+      "status": "approved",
+      "character_reference_allowed": true,
+      "source": "Owner-authorized example"
+    }
+  ]
+}
