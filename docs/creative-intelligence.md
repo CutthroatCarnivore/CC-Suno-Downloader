@@ -101,3 +101,17 @@ production_knowledge.py index builds a read-only private exact-recording-ID snap
 production_feedback.py records explicitly observed owner feedback against a hashed local artifact and canonical recording ID. Stable event IDs prevent duplicate or conflicting journal entries. Playtest review is grouped by exact artifact revision and uses the existing feedback planner. No synthetic approval should enter the real journal; no model training or automatic repair is performed. Review current artifact identity before applying feedback.
 
 Private snapshots and feedback journals must not be committed. Use the existing job ledger and pack/UUID locks for actual approved execution. Heavy work must defer while the local game/stream is active unless a separately qualified private worker is available.
+
+## Local credential setup and resource review
+
+For a user who already generated a YouTube API key, the toolkit accepts either the environment variable or an explicit locally configured owner-only credential file. It does not read Apple Passwords automatically. The local credential is plaintext protected by filesystem permissions (not a Keychain integration); use a trusted terminal, keep it outside all repositories and shared workspaces, and prefer a managed secret store where available. Do not paste real keys into chat, command arguments, logs or public files. Run:
+
+```sh
+python3 youtube_credential.py configure
+python3 youtube_credential.py status
+python3 youtube_metadata.py 'https://www.youtube.com/watch?v=VIDEO_ID'
+```
+
+The configure command uses hidden terminal entry; replacement must be intentional. A configured status does not certify API authentication or permission to derive prompts from API data.
+
+resource_guardian.py checks protected process presence. Open OBS/ITGmania alone does not establish active streaming. Use --owner-confirmed-idle only with explicit current-session confirmation; still limit local concurrency and check capacity. This is a review signal, not an automatic dispatch permission. Do not terminate applications. Private worker provisioning requires separate authorized access.

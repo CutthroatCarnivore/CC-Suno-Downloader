@@ -5,6 +5,7 @@ from urllib.parse import urlencode
 from urllib.request import Request,urlopen
 from urllib.error import HTTPError,URLError
 from reference_identity import identify
+from youtube_credential import load_key
 
 VIDEO_ID=re.compile(r"[A-Za-z0-9_-]{11}")
 PLAYLIST_ID=re.compile(r"[A-Za-z0-9_-]{8,100}")
@@ -68,6 +69,7 @@ def fetch(client,url,max_items=500):
 
 def main():
     p=argparse.ArgumentParser(description=__doc__);p.add_argument("url");p.add_argument("--max-items",type=int,default=500);a=p.parse_args()
-    try:print(json.dumps(fetch(Client(os.environ.get("YOUTUBE_API_KEY") or os.environ.get("YOUTUBE_DATA_API_KEY")),a.url,a.max_items),ensure_ascii=False,indent=2))
+    try:print(json.dumps(fetch(Client(load_key()),a.url,a.max_items),ensure_ascii=False,indent=2))
     except (APIError,ValueError) as e:p.exit(2,str(e)+"\n")
+    except (OSError,UnicodeError) as e:p.exit(2,"Local credential access failed: "+type(e).__name__+"\n")
 if __name__=="__main__":main()
