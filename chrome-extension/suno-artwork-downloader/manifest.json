@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "CC Suno Artwork Downloader",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Download visible Suno song, album and playlist cover art in one click.",
   "permissions": ["downloads"],
   "host_permissions": ["https://cdn.suno.ai/*", "https://cdn1.suno.ai/*", "https://cdn2.suno.ai/*", "https://cdn3.suno.ai/*", "https://cdn1.suno.com/*", "https://cdn2.suno.com/*"],

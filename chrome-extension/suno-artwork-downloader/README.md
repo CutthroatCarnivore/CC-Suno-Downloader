@@ -1,4 +1,4 @@
-# CC Suno Artwork Downloader 1.0.0
+# CC Suno Artwork Downloader 1.1.0
 
 Standalone Manifest V3 extension by CutthroatCarnivore. Adds a small download arrow at the top-right of detected Suno song, album and playlist art. Designed for library, search, discovery, player, profile and collection pages, including dynamically loaded artwork.
 
@@ -8,7 +8,7 @@ Standalone Manifest V3 extension by CutthroatCarnivore. Adds a small download ar
 2. Extract it. Open Chrome's chrome://extensions or Brave's brave://extensions.
 3. Enable Developer mode, select Load unpacked, and choose the chrome-extension/suno-artwork-downloader folder.
 4. Refresh Suno and click the arrow on the artwork.
-5. Files are saved in Suno Artwork/ under the browser's configured download folder. Duplicate names are automatically renamed; browser prompts and policies still apply.
+5. Files are saved in Suno Artwork/ under the browser's configured download folder, named after the exact song title with underscores between words and version numbers: "Out of Air (Version 2)" saves as Out_of_Air_Version_2.jpeg. Apostrophes and emoji are dropped, decimals in version numbers stay. Duplicate names are automatically renamed; browser prompts and policies still apply.
 
 ## Behavior and privacy
 

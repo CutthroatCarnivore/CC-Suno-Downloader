@@ -31,13 +31,22 @@ function srcsetSources(set,width=100) {
 function cleanName(value) {
   return String(value||"").normalize("NFKC").replace(/[\u0000-\u001f\u007f-\u009f<>:"/\\|?*\u202a-\u202e\u2066-\u2069]/g," ").replace(/\s+/g," ").trim().replace(/^[.\s]+|[.\s]+$/g,"").slice(0,100).trim()||"Suno artwork";
 }
+// "Out of Air (Version 2)" -> "Out_of_Air_Version_2". Words and version numbers are
+// joined with underscores; apostrophes are dropped ("I'm" -> "Im"), decimals in
+// version numbers stay intact ("v4.5" -> "v4.5"), emoji and other symbols go.
+function underscoreName(value) {
+  let s=String(value||"").normalize("NFKC").replace(/['\u2018\u2019\u02bc`]/g,"");
+  s=s.replace(/(?<!\d)\.|\.(?!\d)/g," ");
+  s=s.replace(/[^\p{L}\p{M}\p{N}.]+/gu,"_").replace(/_+/g,"_").replace(/^_+|_+$/g,"");
+  s=s.slice(0,120).replace(/[_.]+$/,"");
+  return s||"Suno_artwork";
+}
 function filename(title,url) {
   const path=new URL(url).pathname;
-  const id=path.match(/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}/i)?.[0].slice(0,8);
   const ext=path.match(/\.(jpe?g|png|webp|avif|gif)$/i)?.[1].toLowerCase()||"jpg";
-  let name=cleanName(title);
-  if(/^(?:con|prn|aux|nul|com[1-9]|lpt[1-9])(?:\.|$)/i.test(name)) name="Suno "+name;
-  return "Suno Artwork/"+name+(id?" ["+id+"]":"")+"."+ext;
+  let name=underscoreName(title);
+  if(/^(?:con|prn|aux|nul|com[1-9]|lpt[1-9])(?:\.|$)/i.test(name)) name="Suno_"+name;
+  return "Suno Artwork/"+name+"."+ext;
 }
 function largeVariant(url) {
   const u=new URL(url);
@@ -62,5 +71,5 @@ async function pickDownload(url, fetcher) {
   }
   return url;
 }
-const SunoArt={artworkURL,bestSource,srcsetSources,cleanName,filename,largeVariant,isCover,pickDownload};
+const SunoArt={artworkURL,bestSource,srcsetSources,cleanName,underscoreName,filename,largeVariant,isCover,pickDownload};
 if(typeof module!=="undefined"&&module.exports)module.exports=SunoArt;
